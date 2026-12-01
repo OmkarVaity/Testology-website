@@ -12,9 +12,18 @@ const tpaFeatures = [
   "DOT consortium enrollment for owner-operators and small fleets",
   "49 CFR Part 40 & 382 compliance support",
   "FMCSA Clearinghouse query & violation reporting",
-  "Secure employer portal for real-time tracking",
+  "Results sent directly to your designated company contact",
   "Electronic CCF (eCCF) for paperless chain of custody",
   "Return-to-duty process and SAP referral assistance",
+];
+
+const industries = [
+  "Transportation",
+  "Construction",
+  "Healthcare",
+  "Schools & municipalities",
+  "Manufacturing",
+  "Staffing",
 ];
 
 const advantages = [
@@ -53,7 +62,7 @@ export function EmployerSolutions() {
               viewport={{ once: true }}
               className="mb-4 inline-block rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
             >
-              Employer Solutions
+              For Employers
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -62,21 +71,36 @@ export function EmployerSolutions() {
               transition={{ duration: 0.6 }}
               className="font-display-bolt text-balance mb-6 text-3xl font-bold text-slate-900 lg:text-4xl"
             >
-              Full-Service TPA & DOT Consortium
+              Employer Programs, TPA &amp; DOT Consortium
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-8 text-lg leading-relaxed text-slate-600"
+              className="mb-6 text-lg leading-relaxed text-slate-600"
             >
-              We serve as a full-service Third-Party Administrator (TPA) and DOT Consortium
-              provider, helping employers stay compliant with federal and industry drug and
-              alcohol testing regulations. Whether you&apos;re an owner-operator, a small
-              business, or a nationwide employer, we manage your entire drug testing program —
-              so you can stay audit-ready with confidence.
+              One account for your team&apos;s physicals, drug and alcohol testing, fit tests, and
+              vaccines. As a full-service Third-Party Administrator (TPA) and DOT Consortium, we can
+              also run your entire testing program, so you stay compliant and audit-ready whether
+              you&apos;re an owner-operator, a small business, or a large employer.
             </motion.p>
+
+            <div className="mb-8">
+              <p className="mb-2 text-sm font-semibold text-slate-900">Industries we serve</p>
+              <ul className="flex flex-wrap gap-2">
+                {industries.map((industry) => (
+                  <li key={industry}>
+                    <Link
+                      href="/occupational-health#industries"
+                      className="inline-flex min-h-10 items-center rounded-full bg-blue-50 px-3.5 text-sm font-medium text-blue-800 transition-colors hover:bg-blue-100"
+                    >
+                      {industry}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div className="mb-8 space-y-3">
               {tpaFeatures.map((feature, i) => (
@@ -96,16 +120,24 @@ export function EmployerSolutions() {
               ))}
             </div>
 
-            <Button
-              asChild
-              size="lg"
-              className="group rounded-xl bg-primary-600 px-8 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-700"
-            >
-              <Link href="/contact">
-                Get Started
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button
+                asChild
+                size="lg"
+                className="group rounded-xl bg-primary-600 px-8 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-700"
+              >
+                <Link href="/employer-account">
+                  Set Up an Employer Account
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+              <Link
+                href="/employer-solutions"
+                className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-primary-700 hover:text-primary-800"
+              >
+                How our programs work
               </Link>
-            </Button>
+            </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">

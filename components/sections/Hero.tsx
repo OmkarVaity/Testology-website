@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Phone, Clock, MapPin, Shield, Award, Zap } from "lucide-react";
+import { ArrowRight, Phone, Clock, MapPin, Shield, Award, Zap, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/content/site-config";
 
@@ -43,6 +43,10 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="font-display-bolt text-balance text-4xl font-bold leading-[1.1] text-slate-900 sm:text-5xl lg:text-6xl"
             >
+              {/* Plain description first (what we do, for visitors and search engines), then the brand line. */}
+              <span className="mb-3 block text-base font-semibold uppercase tracking-wider text-primary-700 sm:text-lg">
+                Occupational Health &amp; Drug Testing
+              </span>{" "}
               Normalized Scientific <span className="text-gradient">Precision</span>
             </motion.h1>
 
@@ -52,9 +56,9 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="max-w-xl text-lg leading-relaxed text-slate-600"
             >
-              The most reliable, efficient, and professional medical examiners in Massachusetts.
-              Drug & alcohol testing, DOT physicals, blood profiles, wellness screenings, and
-              mobile phlebotomy — all in one place.
+              Occupational health for Boston-area employers and their teams: pre-employment and DOT
+              physicals, drug and alcohol testing programs, respirator fit testing, vision and color
+              vision tests, vaccines, and titers. Walk-ins welcome for drug tests, with upfront pricing.
             </motion.p>
 
             <motion.div
@@ -93,8 +97,32 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.35 }}
+              className="flex flex-col items-start"
+            >
+              <Link
+                href="/order"
+                className="group inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-800"
+              >
+                <MapPin className="h-5 w-5" aria-hidden />
+                Not near Boston? Order a test at a clinic near you
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </Link>
+              <Link
+                href="/occupational-health"
+                className="group inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-800"
+              >
+                <Building2 className="h-5 w-5" aria-hidden />
+                Hiring or managing a team? See our employer programs
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2"
             >
               <div className="flex items-center gap-2 text-sm text-slate-600">
                 <Clock className="h-4 w-4 text-primary-600" />
@@ -136,8 +164,8 @@ export function Hero() {
                   <Shield className="h-6 w-6 text-green-600" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-900">Certified Testing</p>
-                  <p className="text-xs text-slate-500">DOT & Non-DOT compliant</p>
+                  <p className="text-sm font-bold text-slate-900">Certified &amp; Compliant</p>
+                  <p className="text-xs text-slate-500">DOT, OSHA &amp; non-DOT programs</p>
                 </div>
               </div>
             </motion.div>

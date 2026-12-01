@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ServicePageHeader } from "@/components/sections/ServicePageHeader";
+import { ServiceAtAGlance } from "@/components/sections/ServiceAtAGlance";
+import { ServiceCTA } from "@/components/sections/ServiceCTA";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
 
@@ -60,6 +61,21 @@ export default function ImmunityPanelsPage() {
         color="from-rose-500 to-red-600"
       />
 
+      <ServiceAtAGlance
+        whoNeedsIt={[
+          "Healthcare, clinical, and lab staff",
+          "School and childcare staff",
+          "Students starting clinical or lab placements",
+          "Anyone whose vaccination records are incomplete or unavailable",
+        ]}
+        facts={[
+          { label: "Visit", value: "By appointment (a blood draw)" },
+          { label: "Tests", value: "MMR, varicella, and Hepatitis B titers, and QuantiFERON TB screening" },
+          { label: "TB screening", value: "One blood draw, with no return visit needed to read the result" },
+          { label: "If a titer is negative", value: "We can give the vaccine at the same clinic" },
+        ]}
+      />
+
       <section className="container-wide py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Common panels
@@ -88,23 +104,11 @@ export default function ImmunityPanelsPage() {
         <Accordion items={faqs} />
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50">
-        <div className="container-wide py-12">
-          <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
-            Not sure which titers your program requires?
-          </h2>
-          <p className="mb-6 max-w-xl text-sm text-slate-500">
-            Send us your program or school&apos;s requirements and we&apos;ll confirm exactly
-            which panels you need.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
-          >
-            Ask us
-          </Link>
-        </div>
-      </section>
+      <ServiceCTA
+        individualText="Not sure which titers you need? Send us your program's or school's requirements and we'll confirm exactly which panels to book."
+        bookLabel="Book or ask us"
+        orderLink={{ href: "/order", label: "Order titers or a QuantiFERON TB test online (Brighton clinic)" }}
+      />
     </>
   );
 }

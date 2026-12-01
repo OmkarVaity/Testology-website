@@ -19,11 +19,11 @@ export function MobileActionBar() {
   return (
     <>
       {/* Spacer so the bar (and a Netlify badge under it) never cover the end of the page (footer links). */}
-      <div className="lg:hidden" style={{ height: 64 + badgeOffset }} aria-hidden />
+      <div className="lg:hidden print:hidden" style={{ height: 64 + badgeOffset }} aria-hidden />
       <nav
         aria-label="Quick actions"
         style={{ bottom: badgeOffset }}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-slate-200 bg-white/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden"
       >
         <div className="mx-auto flex max-w-md gap-3">
           <a

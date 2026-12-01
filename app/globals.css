@@ -48,6 +48,13 @@ html {
   }
 }
 
+/* Printing / "Save as PDF" (e.g. the order confirmation): plain white page, no decorative effects. */
+@media print {
+  body {
+    background: #fff;
+  }
+}
+
 /* Visitors who turned on "Reduce motion" in their device settings: no smooth scrolling or long animations. */
 @media (prefers-reduced-motion: reduce) {
   html {

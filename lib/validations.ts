@@ -9,6 +9,8 @@ export const contactFormSchema = z.object({
     { errorMap: () => ({ message: "Select a service" }) },
   ),
   message: z.string().min(10, "Tell us a bit more about what you need"),
+  /** Honeypot: hidden from people, so anything in it came from a bot (see lib/spam-guard.ts). */
+  fax: z.string().optional(),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -70,6 +72,66 @@ export const labPartnershipSchema = z.object({
 });
 
 export type LabPartnershipValues = z.infer<typeof labPartnershipSchema>;
+
+export const industryOptions = [
+  "Transportation & logistics",
+  "Construction & trades",
+  "Healthcare & senior care",
+  "Schools, childcare & municipalities",
+  "Manufacturing & warehousing",
+  "Staffing agency",
+  "Other",
+] as const;
+
+export const employeeCountOptions = ["Just me (owner-operator)", "2–10", "11–50", "51–200", "201–500", "500+"] as const;
+
+export const programTypeOptions = [
+  "DOT-regulated",
+  "Non-DOT (company policy)",
+  "Both DOT and non-DOT",
+  "Not sure yet",
+] as const;
+
+export const dotAgencyOptions = ["FMCSA", "FAA", "FTA", "FRA", "PHMSA", "USCG"] as const;
+
+export const employerServiceOptions = [
+  "Pre-employment drug testing",
+  "Random drug & alcohol testing",
+  "Post-accident & reasonable-suspicion testing",
+  "DOT physicals",
+  "Pre-placement or annual physicals",
+  "Respirator clearance & fit testing",
+  "Vision & color vision (Ishihara) tests",
+  "Vaccines",
+  "Immunity titers & TB screening",
+  "On-site or mobile collections",
+  "TPA, random pool or consortium management",
+  "Not sure yet — help me choose",
+] as const;
+
+// A checkbox group can arrive as an array, a single value, or `false` when nothing is ticked.
+const checkboxGroup = <T extends readonly [string, ...string[]]>(options: T) =>
+  z.preprocess((v) => (Array.isArray(v) ? v : typeof v === "string" ? [v] : []), z.array(z.enum(options)));
+
+/** "Set up an employer account" form. Business contact details only — no employee or patient information. */
+export const employerAccountSchema = z.object({
+  companyName: z.string().trim().min(2, "Enter your company name").max(150),
+  industry: z.enum(industryOptions, { errorMap: () => ({ message: "Choose your industry" }) }),
+  employeeCount: z.enum(employeeCountOptions, { errorMap: () => ({ message: "Choose a company size" }) }),
+  location: z.string().trim().max(150).optional(),
+  programType: z.enum(programTypeOptions, { errorMap: () => ({ message: "Choose DOT, non-DOT, or not sure" }) }),
+  dotAgencies: checkboxGroup(dotAgencyOptions),
+  services: checkboxGroup(employerServiceOptions).refine((v) => v.length > 0, "Choose at least one service, or “Not sure yet”"),
+  contactName: z.string().trim().min(2, "Enter your full name").max(100),
+  jobTitle: z.string().trim().max(100).optional(),
+  email: z.string().trim().email("Enter a valid email address"),
+  phone: z.string().trim().refine((v) => digits(v).length === 10, "Enter a 10-digit phone number"),
+  message: z.string().trim().max(2000, "Please keep this under 2,000 characters").optional(),
+  /** Honeypot: hidden from people, so anything in it came from a bot. */
+  fax: z.string().optional(),
+});
+
+export type EmployerAccountValues = z.infer<typeof employerAccountSchema>;
 
 export function formatPhoneNumber(value: string): string {
   const d = digits(value);

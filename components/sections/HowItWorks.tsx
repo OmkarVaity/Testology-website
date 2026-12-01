@@ -1,28 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ClipboardCheck, CalendarClock, FlaskConical, FileText } from "lucide-react";
+import { ClipboardCheck, CalendarClock, Stethoscope, FileText } from "lucide-react";
 
 const steps = [
   {
     icon: CalendarClock,
     title: "Book or Walk In",
-    desc: "Schedule an appointment online or simply walk in for urine drug tests (last walk-in 5:30 PM weekdays, 1:30 PM Saturday). All other services by appointment.",
+    desc: "Walk in for urine drug tests (last walk-in 5:30 PM weekdays, 1:30 PM Saturday). Physicals, fit tests, vaccines, and blood work are by appointment.",
   },
   {
     icon: ClipboardCheck,
-    title: "Check In & Verify",
-    desc: "Our front desk team will verify your information and get you set up quickly. Short wait times guaranteed.",
+    title: "Check In",
+    desc: "Bring a photo ID, plus your employer's authorization form if your employer sent you. Our front desk gets you set up quickly.",
   },
   {
-    icon: FlaskConical,
-    title: "Sample Collection",
-    desc: "Certified professionals collect your sample using industry-standard protocols and chain-of-custody procedures.",
+    icon: Stethoscope,
+    title: "Your Visit",
+    desc: "Certified staff perform your physical, test, fit test, or vaccine, with chain-of-custody procedures for every drug test.",
   },
   {
     icon: FileText,
-    title: "Get Your Results",
-    desc: "Receive your lab results through our secure portal. Empowered with the information you need for your health journey.",
+    title: "Your Results",
+    desc: "Sent by your employer? Results go directly to them. Testing on your own? We email your results to you.",
   },
 ];
 
@@ -44,7 +44,7 @@ export function HowItWorks() {
             How It Works
           </h2>
           <p className="text-lg text-slate-600">
-            Getting tested has never been easier. Follow these four simple steps.
+            Physicals, drug tests, fit tests, and vaccines, in four simple steps.
           </p>
         </motion.div>
 

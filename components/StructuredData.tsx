@@ -6,6 +6,7 @@ export function StructuredData() {
     "@type": "MedicalBusiness",
     "@id": siteConfig.url,
     name: siteConfig.name,
+    description: siteConfig.tagline,
     url: siteConfig.url,
     telephone: `+1-${siteConfig.contact.tollFree}`,
     address: {

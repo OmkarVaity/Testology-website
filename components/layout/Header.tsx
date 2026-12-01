@@ -43,7 +43,7 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-primary-600 px-4 py-2 text-center text-sm font-medium text-white">
+      <div className="bg-primary-600 px-4 py-2 text-center text-sm font-medium text-white print:hidden">
         <span className="hidden sm:inline">
           Quest Preferred Site &middot; eScreen Top Site &middot; LabCorp Collection Site
         </span>
@@ -55,7 +55,7 @@ export function Header() {
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         onKeyDown={handleHeaderKeyDown}
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        className={`sticky top-0 z-50 w-full transition-all duration-300 print:hidden ${
           scrolled
             ? "border-b border-slate-200/60 bg-white/90 shadow-lg backdrop-blur-xl"
             : "bg-white/60 backdrop-blur-md"
@@ -110,7 +110,7 @@ export function Header() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute left-0 top-full mt-1 w-64 rounded-xl border border-slate-100 bg-white p-2 shadow-2xl"
+                        className="absolute left-0 top-full mt-1 w-max min-w-64 rounded-xl border border-slate-100 bg-white p-2 shadow-2xl"
                       >
                         {link.children.map((child) => (
                           <Link

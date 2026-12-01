@@ -7,23 +7,28 @@ import {
   FlaskConical,
   Truck,
   Stethoscope,
-  Droplet,
+  ShieldCheck,
   Syringe,
   Wind,
-  Dna,
-  Ambulance,
   Calendar,
   Building2,
-  Microscope,
-  Users,
+  Eye,
 } from "lucide-react";
 
+// Main grid: occupational health and testing, the services employers come to us for.
 const services = [
+  {
+    href: "/physicals",
+    icon: Stethoscope,
+    title: "Physicals",
+    shortDesc: "DOT physicals by a certified medical examiner, plus pre-employment and annual exams.",
+    color: "from-emerald-500 to-green-600",
+  },
   {
     href: "/services/drug-and-alcohol-testing",
     icon: FlaskConical,
     title: "Drug & Alcohol Testing",
-    shortDesc: "Comprehensive urine and breath alcohol testing with fast, accurate results.",
+    shortDesc: "Urine, oral fluid, hair, and breath alcohol testing, walk-in or as part of your program.",
     color: "from-teal-500 to-cyan-600",
   },
   {
@@ -34,78 +39,59 @@ const services = [
     color: "from-blue-500 to-indigo-600",
   },
   {
-    href: "/physicals",
-    icon: Stethoscope,
-    title: "Physicals",
-    shortDesc: "DOT physical exams, pre-employment physicals, and wellness checkups.",
-    color: "from-emerald-500 to-green-600",
+    href: "/respiratory-fit-testing",
+    icon: Wind,
+    title: "Respirator Fit Testing",
+    shortDesc: "Medical clearance and OSHA 1910.134 fit testing for employees who wear respirators.",
+    color: "from-sky-500 to-blue-600",
   },
   {
-    href: "/blood-profiles",
-    icon: Droplet,
-    title: "Blood Profiles",
-    shortDesc: "Comprehensive blood draws and lab profiles by appointment with certified phlebotomists.",
-    color: "from-rose-500 to-red-600",
+    href: "/vision-testing",
+    icon: Eye,
+    title: "Vision Testing",
+    shortDesc: "Vision tests, including Ishihara color vision testing, on their own or with a physical.",
+    color: "from-indigo-500 to-violet-600",
   },
   {
     href: "/vaccines",
     icon: Syringe,
     title: "Vaccines",
-    shortDesc: "Stay protected with our full range of vaccination services.",
+    shortDesc: "Flu, Hepatitis B, Tdap, and MMR for new hires, healthcare staff, and annual programs.",
     color: "from-amber-500 to-orange-600",
   },
   {
-    href: "/respiratory-fit-testing",
-    icon: Wind,
-    title: "Respiratory Fit Testing",
-    shortDesc: "OSHA-compliant respirator fit testing for workplace safety compliance.",
-    color: "from-sky-500 to-blue-600",
-  },
-  {
-    href: "/genetic-testing",
-    icon: Dna,
-    title: "Genetic Testing",
-    shortDesc: "Advanced genetic testing to empower your health journey with actionable insights.",
-    color: "from-violet-500 to-purple-600",
-  },
-  {
-    href: "/mobile-phlebotomy",
-    icon: Ambulance,
-    title: "Mobile Phlebotomy",
-    shortDesc: "On-site blood draw services at your home or office — convenient and professional.",
-    color: "from-pink-500 to-rose-600",
-  },
-  {
-    href: "/event-drug-testing",
-    icon: Calendar,
-    title: "Event Drug Testing",
-    shortDesc: "On-site drug testing for group events, screenings, and workplace programs.",
-    color: "from-teal-500 to-emerald-600",
+    href: "/blood-profiles/immunity-panels",
+    icon: ShieldCheck,
+    title: "Immunity Titers & TB",
+    shortDesc: "MMR, varicella, and Hepatitis B titers, and QuantiFERON TB screening.",
+    color: "from-rose-500 to-red-600",
   },
   {
     href: "/employer-solutions",
     icon: Building2,
-    title: "Employer Solutions",
-    shortDesc: "Full-service TPA and DOT consortium management for businesses of all sizes.",
+    title: "Employer Programs",
+    shortDesc: "TPA, DOT consortium, and random pool management for businesses of all sizes.",
     color: "from-blue-500 to-sky-600",
   },
   {
-    href: "/paramedical-services",
-    icon: Microscope,
-    title: "Paramedical Services",
-    shortDesc: "Certified clinic-based, on-site, and remote paramedical collections.",
-    color: "from-cyan-500 to-teal-600",
+    href: "/services/mobile-drug-testing",
+    icon: Calendar,
+    title: "On-Site & Event Testing",
+    shortDesc: "We come to your workplace or event, including after-hours and post-accident.",
+    color: "from-teal-500 to-emerald-600",
   },
-  {
-    // TODO: no dedicated page exists yet for this — routed to Genetic Testing
-    // temporarily since prenatal genetic screening overlaps. Build a real
-    // /moms-program page once the service is confirmed.
-    href: "/genetic-testing",
-    icon: Users,
-    title: "MOMS Program",
-    shortDesc: "Specialized maternal wellness and screening services for expectant mothers.",
-    color: "from-fuchsia-500 to-pink-600",
-  },
+];
+
+// Everything else we offer: still one click away, without crowding the main grid.
+const otherServices = [
+  { href: "/blood-profiles", label: "Blood Profiles" },
+  { href: "/mobile-phlebotomy", label: "Mobile Phlebotomy" },
+  { href: "/event-drug-testing", label: "Event Drug Testing" },
+  { href: "/paramedical-services", label: "Paramedical Services" },
+  { href: "/genetic-testing", label: "Genetic Testing" },
+  // No dedicated page yet; prenatal genetic screening overlaps, so it goes to Genetic Testing for now.
+  { href: "/genetic-testing", label: "MOMS Program" },
+  { href: "/testology-labs", label: "Testology Labs" },
 ];
 
 export function Services() {
@@ -124,15 +110,16 @@ export function Services() {
             Our Services
           </span>
           <h2 className="font-display-bolt text-balance mb-4 text-3xl font-bold text-slate-900 lg:text-5xl">
-            Comprehensive Testing Solutions
+            Occupational Health &amp; Testing
           </h2>
           <p className="text-lg text-slate-600">
-            From drug screening to wellness panels, we provide a full spectrum of professional
-            medical testing services tailored to your needs.
+            Everything employers and their teams need, from pre-employment physicals and drug testing to
+            fit testing, vaccines, and immunity checks, in one clinic or on-site.
           </p>
         </motion.div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* 9 cards: a full 3 x 3 grid on desktop. */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => {
             const Icon = service.icon;
             return (
@@ -141,7 +128,7 @@ export function Services() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: (i % 4) * 0.1 }}
+                transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
               >
                 <Link
                   href={service.href}
@@ -169,6 +156,32 @@ export function Services() {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-8 flex flex-col items-center gap-6">
+          <Link
+            href="/occupational-health"
+            className="group inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-800"
+          >
+            See all occupational health services
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          </Link>
+
+          <nav aria-label="Other services" className="w-full rounded-2xl border border-slate-100 bg-slate-50/70 p-5 text-center">
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Also available</h3>
+            <ul className="flex flex-wrap justify-center gap-2">
+              {otherServices.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-10 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:border-primary-300 hover:text-primary-700"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </section>

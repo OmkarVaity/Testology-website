@@ -10,21 +10,34 @@ import type { Clinic } from "./clinics";
  * Where a service can be performed, in terms of the clinic statuses from eScreen's locator.
  * NOTE: these rules are our working assumptions until eScreen confirms them (see `capabilityConfirmed`).
  */
-export type ClinicCapability = "onsite" | "onsiteOrLab" | "physicals";
+export type ClinicCapability = "onsite" | "onsiteOrLab" | "physicals" | "testology";
 
-export const capabilityMeta: Record<ClinicCapability, { label: string; matches: (clinic: Clinic) => boolean }> = {
+export const capabilityMeta: Record<
+  ClinicCapability,
+  { label: string; matches: (clinic: Clinic) => boolean; availability: (clinicCount: number) => string }
+> = {
   onsite: {
     label: "eScreen on-site clinics",
     matches: (c) => c.statuses.includes("installed") || c.statuses.includes("installedPremium"),
+    availability: (n) => `Available at ${n.toLocaleString()} eScreen on-site clinics nationwide.`,
   },
   onsiteOrLab: {
     label: "eScreen on-site clinics and lab partner sites",
     matches: (c) =>
       c.statuses.includes("installed") || c.statuses.includes("installedPremium") || c.statuses.includes("electronicChain"),
+    availability: (n) => `Available at ${n.toLocaleString()} eScreen on-site clinics and lab partner sites nationwide.`,
   },
   physicals: {
     label: "clinics that perform physicals",
     matches: (c) => c.statuses.includes("ePhysical"),
+    availability: (n) => `Available at ${n.toLocaleString()} clinics that perform physicals nationwide.`,
+  },
+  // Services Testology provides itself (not through eScreen): only our own clinic, which is the one record
+  // flagged `featured` in content/clinics.json.
+  testology: {
+    label: "Testology's Brighton clinic only",
+    matches: (c) => c.featured === true,
+    availability: () => "Available at our Brighton clinic only (380 Washington St, Brighton, MA).",
   },
 };
 
@@ -59,10 +72,10 @@ export type EscreenService = {
   category: ServiceCategory;
   /** Customer-facing name. */
   name: string;
-  /** The checkbox label on eScreen's order screen. */
-  escreenName: string;
+  /** The checkbox label on eScreen's order screen. Absent for services Testology provides itself. */
+  escreenName?: string;
   description: string;
-  specimen?: "Urine" | "Hair" | "Oral fluid" | "Breath";
+  specimen?: "Urine" | "Hair" | "Oral fluid" | "Breath" | "Blood";
   performedAt: ClinicCapability;
   /** False until eScreen confirms which clinic types offer this service. */
   capabilityConfirmed: boolean;
@@ -382,6 +395,52 @@ export const escreenServices: EscreenService[] = [
     description: "A vision screener that checks several aspects of vision in one test.",
     performedAt: "physicals",
     capabilityConfirmed: false,
+  },
+
+  // ---- Provided by Testology directly (not an eScreen service): Brighton clinic only ----
+  {
+    id: "quantiferon-tb",
+    category: "health",
+    name: "QuantiFERON TB test",
+    description:
+      "A blood test for tuberculosis (TB) infection, often required for healthcare, school and childcare jobs. One blood draw, with no return visit needed to read the result.",
+    specimen: "Blood",
+    performedAt: "testology",
+    capabilityConfirmed: true,
+    learnMoreHref: "/blood-profiles/immunity-panels",
+  },
+  {
+    id: "mmr-titer",
+    category: "health",
+    name: "MMR titer",
+    description:
+      "A blood test that checks your immunity to measles, mumps and rubella. Often required for healthcare and school staff who need proof of immunity rather than a vaccination record.",
+    specimen: "Blood",
+    performedAt: "testology",
+    capabilityConfirmed: true,
+    learnMoreHref: "/blood-profiles/immunity-panels",
+  },
+  {
+    id: "varicella-titer",
+    category: "health",
+    name: "Varicella titer",
+    description:
+      "A blood test that checks your immunity to chickenpox (varicella), often requested when past vaccination records are incomplete.",
+    specimen: "Blood",
+    performedAt: "testology",
+    capabilityConfirmed: true,
+    learnMoreHref: "/blood-profiles/immunity-panels",
+  },
+  {
+    id: "hepatitis-b-titer",
+    category: "health",
+    name: "Hepatitis B titer",
+    description:
+      "A blood test that checks your Hepatitis B surface antibody level after vaccination, standard for clinical and lab placements.",
+    specimen: "Blood",
+    performedAt: "testology",
+    capabilityConfirmed: true,
+    learnMoreHref: "/blood-profiles/immunity-panels",
   },
 ];
 

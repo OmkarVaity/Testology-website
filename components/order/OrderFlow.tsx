@@ -2,8 +2,8 @@
 
 import { cloneElement, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, CheckCircle2, Info, Loader2 } from "lucide-react";
-import { type Clinic } from "@/content/clinics";
+import { Check, CheckCircle2, Copy, Info, Loader2, Navigation, Printer } from "lucide-react";
+import { directionsUrl, type Clinic } from "@/content/clinics";
 import {
   clinicOffersService,
   escreenServices,
@@ -18,13 +18,14 @@ import {
   detailsStepSchema,
   drugTestReasons,
   fieldErrors,
-  genderOptions,
   healthServiceReasons,
   reasonLabel,
+  referralSources,
   reviewStepSchema,
   testsStepSchema,
 } from "@/lib/ordering";
 import { useClinics } from "@/lib/use-clinics";
+import { useFormTimer } from "@/lib/use-form-timer";
 import { ClinicPicker } from "./ClinicPicker";
 
 type Item = { serviceId: string; panelCode?: string };
@@ -32,16 +33,11 @@ type Item = { serviceId: string; panelCode?: string };
 type Details = {
   orderingFor: "self" | "employee";
   companyName: string;
-  employeeId: string;
   firstName: string;
-  middleName: string;
   lastName: string;
-  dateOfBirth: string;
   phone: string;
-  eveningPhone: string;
   email: string;
-  gender: string;
-  textConsent: boolean;
+  referralSource: string;
 };
 
 const STEPS = ["Tests", "Clinic", "Details", "Review"] as const;
@@ -51,16 +47,11 @@ const isTestCategory = (c: ServiceCategory | undefined) => c === "drug" || c ===
 const emptyDetails: Details = {
   orderingFor: "self",
   companyName: "",
-  employeeId: "",
   firstName: "",
-  middleName: "",
   lastName: "",
-  dateOfBirth: "",
   phone: "",
-  eveningPhone: "",
   email: "",
-  gender: "",
-  textConsent: false,
+  referralSource: "",
 };
 
 // 16px text on phones: iOS Safari zooms the page in when a focused input's text is smaller than that.
@@ -131,6 +122,42 @@ function ReviewRow({ label, onEdit, editLabel, children }: {
   );
 }
 
+/** Copies `value`, then says "Copied" for a moment (also announced to screen readers). */
+function CopyButton({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // Older browsers, or the clipboard API blocked: fall back to a temporary selection.
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:border-primary-300 print:hidden"
+    >
+      {copied ? <Check className="h-3.5 w-3.5 text-primary-600" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span className="sr-only"> reference number</span>
+    </button>
+  );
+}
+
 /** Smooth scrolling, unless the visitor has asked their device to reduce motion. */
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -139,13 +166,6 @@ function scrollBehavior(): ScrollBehavior {
 function formatPhone(value: string) {
   const d = value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
   return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : value;
-}
-
-function formatDate(value: string) {
-  const date = new Date(`${value}T00:00:00`);
-  return Number.isNaN(date.getTime())
-    ? value
-    : date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 export function OrderFlow({
@@ -172,10 +192,13 @@ export function OrderFlow({
   const [clinicId, setClinicId] = useState<string | null>(initialClinicId ?? null);
   const [details, setDetails] = useState<Details>(emptyDetails);
   const [agreeToTerms, setAgreeToTerms] = useState(false);
+  // Spam protection (lib/spam-guard.ts): a hidden field only bots fill in, and how long the form was open.
+  const [honeypot, setHoneypot] = useState("");
+  const elapsed = useFormTimer();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const [result, setResult] = useState<{ reference: string; preview?: boolean } | null>(null);
+  const [result, setResult] = useState<{ reference: string; emailedCopy: boolean } | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   // Each step (and the confirmation) has one focusable heading; focusing it on change tells screen-reader users
@@ -209,7 +232,11 @@ export function OrderFlow({
       reasonOther: reasonOther || undefined,
     },
     clinic: { clinicId: clinicId ?? "" },
-    details: { ...details, gender: details.gender || undefined },
+    details: {
+      ...details,
+      companyName: details.orderingFor === "employee" ? details.companyName : undefined,
+      referralSource: details.referralSource || undefined,
+    },
     review: { agreeToTerms },
   };
 
@@ -278,11 +305,11 @@ export function OrderFlow({
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, fax: honeypot, _elapsed: elapsed() }),
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok) {
-        setResult({ reference: body.reference, preview: body.preview });
+        setResult({ reference: body.reference, emailedCopy: body.emailedCopy === true });
         topRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         return;
       }
@@ -304,34 +331,133 @@ export function OrderFlow({
   }
 
   if (result) {
+    const tel = `tel:+1${siteConfig.contact.tollFree.replace(/-/g, "")}`;
     return (
-      <div ref={topRef} className="scroll-mt-24 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
-        {result.preview && (
-          <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
-            Development preview — this order was validated but not stored or sent.
+      // "Save as PDF / Print" prints just this card: the site header, footer, page intro and buttons are hidden in print.
+      <div ref={topRef} className="scroll-mt-24 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8 print:border-0 print:p-0 print:shadow-none">
+        <div className="mb-6 hidden items-start justify-between gap-6 border-b border-slate-200 pb-4 print:flex">
+          <div>
+            <p className="text-lg font-bold text-slate-900">{siteConfig.name}</p>
+            <p className="text-xs text-slate-500">Order request confirmation</p>
+          </div>
+          <p className="text-right text-xs text-slate-500">
+            {siteConfig.contact.tollFree}
+            <br />
+            {siteConfig.contact.examsEmail}
           </p>
-        )}
+        </div>
+
         <CheckCircle2 className="mb-3 h-10 w-10 text-primary-600" aria-hidden />
-        <h2 ref={headingRef} tabIndex={-1} className="font-display-bolt mb-1 text-2xl font-semibold text-slate-900 focus:outline-none">
-          Order received
+        <h2 ref={headingRef} tabIndex={-1} className="font-display-bolt mb-2 text-2xl font-semibold text-slate-900 focus:outline-none">
+          Thank you!
         </h2>
-        <p className="mb-5 text-sm text-slate-600">
-          Your reference is <span className="font-mono font-semibold text-slate-900">{result.reference}</span>. Keep it
-          handy — we&apos;ll be in touch at {details.email}.
+        <p className="mb-5 text-lg text-slate-700">A representative will take care of you from start to end.</p>
+
+        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 print:bg-transparent print:px-0">
+          <span className="text-sm text-slate-600">Your reference</span>
+          <span className="font-mono text-lg font-semibold text-slate-900">{result.reference}</span>
+          <CopyButton value={result.reference} />
+        </div>
+
+        <p className="mb-6 text-sm text-slate-600 print:hidden" role="status">
+          {result.emailedCopy ? (
+            <>
+              We&apos;ve emailed a copy to <span className="font-semibold text-slate-800">{details.email}</span>. Not in your
+              inbox? Check your spam folder.
+            </>
+          ) : (
+            <>We couldn&apos;t email you a copy, so please save or print this page.</>
+          )}
         </p>
+
+        <dl className="mb-6 divide-y divide-slate-100 rounded-xl border border-slate-100 text-sm">
+          <ReviewRow label={selectedServices.length > 1 ? "Tests" : "Test"}>
+            {items.map((item) => {
+              const service = getService(item.serviceId)!;
+              const panel = service.panels?.find((p) => p.code === item.panelCode);
+              return (
+                <span key={item.serviceId} className="block">
+                  {service.name}
+                  {panel && <span className="text-slate-400"> — {panel.code} {panel.name}</span>}
+                </span>
+              );
+            })}
+          </ReviewRow>
+          {clinic && (
+            <ReviewRow label="Clinic">
+              <span className="block font-medium text-slate-800">{clinic.name}</span>
+              <span className="block">
+                {clinic.address}, {clinic.city}, {clinic.state} {clinic.zip}
+              </span>
+              {clinic.phone && (
+                <a href={`tel:${clinic.phone}`} className="block text-primary-700 hover:underline">
+                  {clinic.phone}
+                </a>
+              )}
+              <a
+                href={directionsUrl(clinic)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex min-h-10 items-center gap-1.5 font-semibold text-primary-700 hover:underline print:hidden"
+              >
+                <Navigation className="h-4 w-4" aria-hidden />
+                Get directions
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            </ReviewRow>
+          )}
+          <ReviewRow label="Contact">
+            <span className="block">{[details.firstName, details.lastName].join(" ")}</span>
+            {details.orderingFor === "employee" && <span className="block text-slate-400">{details.companyName} (employer)</span>}
+            <span className="block break-all">{details.email}</span>
+            <span className="block">{formatPhone(details.phone)}</span>
+          </ReviewRow>
+        </dl>
+
         <h3 className="mb-2 text-sm font-semibold text-slate-900">What happens next</h3>
         <ol className="mb-6 list-decimal space-y-1.5 pl-5 text-sm text-slate-600">
-          <li>Our team reviews your order and calls you at {details.phone} to confirm your details and payment.</li>
-          <li>We email your eScreen authorization (ePassport) for {clinic?.name ?? "your clinic"}.</li>
+          <li>
+            A representative calls you at {formatPhone(details.phone)} to confirm your test, the price, payment, and the
+            remaining details the clinic needs.
+          </li>
+          <li>We email your authorization for {clinic?.name ?? "your clinic"} to {details.email}.</li>
           <li>Visit the clinic with the authorization and a government-issued photo ID.</li>
-          <li>We let you know when your results are ready.</li>
+          <li>
+            {details.orderingFor === "employee"
+              ? "Results are sent directly to the employer."
+              : "We email your results to you once they're ready."}
+          </li>
         </ol>
+
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row print:hidden">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
+          >
+            <Printer className="h-4 w-4" aria-hidden />
+            Save as PDF / Print
+          </button>
+          {clinic && (
+            <a
+              href={directionsUrl(clinic)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 px-5 text-sm font-semibold text-slate-700 transition hover:border-primary-300"
+            >
+              <Navigation className="h-4 w-4 text-primary-600" aria-hidden />
+              Directions to the clinic
+              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+            </a>
+          )}
+        </div>
+
         <p className="text-sm text-slate-500">
           Questions? Call us at{" "}
-          <a href={`tel:+1${siteConfig.contact.tollFree.replace(/-/g, "")}`} className="font-semibold text-primary-700">
+          <a href={tel} className="font-semibold text-primary-700">
             {siteConfig.contact.tollFree}
-          </a>
-          .
+          </a>{" "}
+          and mention your reference.
         </p>
       </div>
     );
@@ -347,7 +473,7 @@ export function OrderFlow({
               onClick={() => i < step && goTo(i)}
               disabled={i >= step}
               aria-current={i === step ? "step" : undefined}
-              className={`w-full border-t-4 pt-2 text-left text-xs font-semibold sm:text-sm ${
+              className={`min-h-11 w-full border-t-4 pt-2 text-left text-xs font-semibold sm:text-sm ${
                 i === step ? "border-primary-600 text-primary-700" : i < step ? "border-primary-300 text-slate-700 hover:text-primary-700" : "border-slate-200 text-slate-400"
               }`}
             >
@@ -586,84 +712,56 @@ export function OrderFlow({
             </div>
 
             {details.orderingFor === "employee" && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Company name" required error={errors.companyName}>
-                  <input value={details.companyName} onChange={(e) => updateDetails("companyName", e.target.value)} className={inputClass} autoComplete="organization" />
-                </Field>
-                <Field label="Employee ID" hint="Optional — shown on the authorization if you use one." error={errors.employeeId}>
-                  <input value={details.employeeId} onChange={(e) => updateDetails("employeeId", e.target.value)} className={inputClass} />
-                </Field>
-              </div>
+              <Field label="Company name" required error={errors.companyName}>
+                <input value={details.companyName} onChange={(e) => updateDetails("companyName", e.target.value)} className={inputClass} autoComplete="organization" />
+              </Field>
             )}
 
             <div>
               <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
-                {details.orderingFor === "employee" ? "Employee being tested" : "Your details"}
+                {details.orderingFor === "employee" ? "Your contact details" : "Your details"}
               </h3>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="First name" required error={errors.firstName}>
                   <input value={details.firstName} onChange={(e) => updateDetails("firstName", e.target.value)} className={inputClass} autoComplete="given-name" />
-                </Field>
-                <Field label="Middle name" error={errors.middleName}>
-                  <input value={details.middleName} onChange={(e) => updateDetails("middleName", e.target.value)} className={inputClass} autoComplete="additional-name" />
                 </Field>
                 <Field label="Last name" required error={errors.lastName}>
                   <input value={details.lastName} onChange={(e) => updateDetails("lastName", e.target.value)} className={inputClass} autoComplete="family-name" />
                 </Field>
-                <Field label="Date of birth" required error={errors.dateOfBirth}>
-                  <input
-                    type="date"
-                    value={details.dateOfBirth}
-                    max={new Date().toISOString().slice(0, 10)}
-                    onChange={(e) => updateDetails("dateOfBirth", e.target.value)}
-                    className={inputClass}
-                    autoComplete="bday"
-                  />
+                <Field label="Phone" required error={errors.phone} hint="A representative will call you here.">
+                  <input type="tel" inputMode="tel" value={details.phone} onChange={(e) => updateDetails("phone", e.target.value)} className={inputClass} autoComplete="tel" />
                 </Field>
-                <Field label="Gender" error={errors.gender}>
-                  <select value={details.gender} onChange={(e) => updateDetails("gender", e.target.value)} className={inputClass}>
-                    <option value="">Select</option>
-                    {genderOptions.map((g) => (
-                      <option key={g.value} value={g.value}>
-                        {g.label}
-                      </option>
-                    ))}
-                  </select>
+                <Field label="Email" required error={errors.email} hint="We'll email the clinic authorization here.">
+                  <input type="email" value={details.email} onChange={(e) => updateDetails("email", e.target.value)} className={inputClass} autoComplete="email" />
                 </Field>
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Email" required error={errors.email} hint="We'll send the eScreen authorization here.">
-                <input type="email" value={details.email} onChange={(e) => updateDetails("email", e.target.value)} className={inputClass} autoComplete="email" />
-              </Field>
-              <Field label="Day phone" required error={errors.phone}>
-                <input type="tel" inputMode="tel" value={details.phone} onChange={(e) => updateDetails("phone", e.target.value)} className={inputClass} autoComplete="tel" />
-              </Field>
-              <Field label="Evening phone" error={errors.eveningPhone}>
-                <input type="tel" inputMode="tel" value={details.eveningPhone} onChange={(e) => updateDetails("eveningPhone", e.target.value)} className={inputClass} autoComplete="tel" />
-              </Field>
+            {/* Honeypot — off-screen and skipped by keyboard and screen readers. */}
+            <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
+              <label>
+                Fax
+                <input type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+              </label>
             </div>
 
-            <label className="flex items-start gap-3 text-sm text-slate-600">
-              <input
-                type="checkbox"
-                checked={details.textConsent}
-                onChange={(e) => updateDetails("textConsent", e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-primary-600)]"
-              />
-              <span>
-                Text me automated updates about this test, including messages from the Medical Review Officer if they
-                need to reach me. These aren&apos;t marketing messages. Message and data rates may apply; reply STOP to
-                opt out.
-              </span>
-            </label>
+            <Field label="How did you hear about us?" error={errors.referralSource}>
+              <select value={details.referralSource} onChange={(e) => updateDetails("referralSource", e.target.value)} className={inputClass}>
+                <option value="">Select (optional)</option>
+                {referralSources.map((source) => (
+                  <option key={source.value} value={source.value}>
+                    {source.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
 
             <div className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm text-slate-600">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden />
               <p>
-                eScreen requires a Social Security number at check-in. For your security we don&apos;t collect it
-                online — our team will confirm it with you by phone before issuing the authorization.
+                That&apos;s all we need for now. For your privacy, a representative collects the rest of what the clinic
+                needs (such as date of birth{details.orderingFor === "employee" ? ", the employee's details," : ""} and
+                Social Security number) by phone, not online.
               </p>
             </div>
           </div>
@@ -705,27 +803,17 @@ export function OrderFlow({
                   </>
                 )}
               </ReviewRow>
-              <ReviewRow
-                label={details.orderingFor === "employee" ? "Employee" : "Donor"}
-                onEdit={() => goTo(2)}
-                editLabel="Edit details"
-              >
-                <span className="block">{[details.firstName, details.middleName, details.lastName].filter(Boolean).join(" ")}</span>
-                <span className="block text-slate-400">Born {formatDate(details.dateOfBirth)}</span>
+              <ReviewRow label="Contact" onEdit={() => goTo(2)} editLabel="Edit details">
+                <span className="block">{[details.firstName, details.lastName].filter(Boolean).join(" ")}</span>
+                {details.orderingFor === "employee" && <span className="block text-slate-400">{details.companyName} (employer)</span>}
                 <span className="block break-all text-slate-400">{details.email}</span>
                 <span className="block text-slate-400">{formatPhone(details.phone)}</span>
-                {details.orderingFor === "employee" && (
-                  <span className="block text-slate-400">
-                    {details.companyName}
-                    {details.employeeId && ` · ID ${details.employeeId}`}
-                  </span>
-                )}
               </ReviewRow>
             </dl>
 
             <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
-              <span className="font-semibold text-slate-700">Pricing and payment:</span> you won&apos;t be charged online
-              yet. We&apos;ll confirm the price with you and take payment before issuing your authorization.
+              <span className="font-semibold text-slate-700">No payment online:</span> you won&apos;t be charged now. A
+              representative will call you to confirm the price and take care of payment before your visit.
             </p>
 
             <label className="flex items-start gap-3 text-sm text-slate-600">
@@ -786,8 +874,8 @@ export function OrderFlow({
               disabled={submitting}
               className="flex items-center gap-2 rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
             >
-              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              Place order
+              {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+              Send my order request
             </button>
           )}
         </div>

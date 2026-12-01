@@ -35,32 +35,35 @@ function LinkedinIcon() {
 }
 
 const footerLinks = {
-  Services: [
+  "Occupational Health": [
+    { label: "Overview", href: "/occupational-health" },
+    { label: "Physicals", href: "/physicals" },
+    { label: "Respirator Fit Testing", href: "/respiratory-fit-testing" },
+    { label: "Vision Testing", href: "/vision-testing" },
+    { label: "Vaccines", href: "/vaccines" },
+    { label: "Immunity & Titers", href: "/blood-profiles/immunity-panels" },
+    { label: "Blood Work", href: "/blood-profiles" },
+  ],
+  "Drug & Alcohol": [
     { label: "Drug & Alcohol Testing", href: "/services/drug-and-alcohol-testing" },
     { label: "DOT Testing", href: "/dot-testing" },
-    { label: "Physicals", href: "/physicals" },
-    { label: "Blood Profiles", href: "/blood-profiles" },
-    { label: "Vaccines", href: "/vaccines" },
-    { label: "Mobile Phlebotomy", href: "/mobile-phlebotomy" },
+    { label: "Drug Testing Catalog", href: "/catalog/drugs" },
+    { label: "Mobile & On-Site", href: "/services/mobile-drug-testing" },
+    { label: "Event Testing", href: "/event-drug-testing" },
   ],
   Company: [
+    { label: "Employer Account", href: "/employer-account" },
+    { label: "Employer Programs", href: "/employer-solutions" },
     { label: "Partnered Labs", href: "/partnered-labs" },
     { label: "Lab Partnerships", href: "/lab-partnerships" },
     ...(features.clinicLocator ? [{ label: "Clinic Locator", href: "/clinic-locator" }] : []),
-    { label: "Employer Solutions", href: "/employer-solutions" },
     { label: "Contact", href: "/contact" },
-  ],
-  Resources: [
-    { label: "Genetic Testing", href: "/genetic-testing" },
-    { label: "Respiratory Fit Testing", href: "/respiratory-fit-testing" },
-    { label: "Event Drug Testing", href: "/event-drug-testing" },
-    { label: "Testology Labs", href: "/testology-labs" },
   ],
 };
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-slate-900 text-white">
+    <footer className="relative overflow-hidden bg-slate-900 text-white print:hidden">
       <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-primary-500 to-transparent" />
       <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-primary-500/5 blur-3xl" />
 
@@ -82,7 +85,7 @@ export function Footer() {
               </div>
             </div>
             <p className="mb-6 max-w-sm text-sm leading-relaxed text-slate-400">
-              The most reliable, efficient, and professional medical examiners in Massachusetts.
+              Occupational health and drug testing for Boston-area employers and individuals.
               Quest Preferred Site, eScreen Top Site, LabCorp Collection Site.
             </p>
             <div className="space-y-1 lg:space-y-3">

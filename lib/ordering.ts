@@ -34,10 +34,15 @@ export const healthServiceReasons = [
   { value: "other", label: "Other" },
 ] as const;
 
-export const genderOptions = [
-  { value: "female", label: "Female" },
-  { value: "male", label: "Male" },
-  { value: "unspecified", label: "Prefer not to say" },
+// "How did you hear about us?" Optional; lets the team see which channels bring in requests during the pilot.
+export const referralSources = [
+  { value: "google-search", label: "Google search" },
+  { value: "google-maps", label: "Google Maps" },
+  { value: "employer", label: "My employer sent me" },
+  { value: "referral", label: "Friend or colleague" },
+  { value: "social", label: "Social media" },
+  { value: "returning", label: "I've used Testology before" },
+  { value: "other", label: "Other" },
 ] as const;
 
 type Values<T extends readonly { value: string }[]> = T[number]["value"];
@@ -49,19 +54,6 @@ const phone = z
   .transform((v) => v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""))
   .refine((v) => v.length === 10, "Enter a 10-digit phone number");
 
-const optionalPhone = z
-  .string()
-  .transform((v) => v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""))
-  .refine((v) => v.length === 0 || v.length === 10, "Enter a 10-digit phone number, or leave it blank");
-
-const dateOfBirth = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter your date of birth")
-  .refine((v) => {
-    const date = new Date(`${v}T00:00:00`);
-    const age = (Date.now() - date.getTime()) / (365.25 * 24 * 3600 * 1000);
-    return !Number.isNaN(date.getTime()) && age > 0 && age < 120;
-  }, "Enter a valid date of birth");
 
 export const orderItemSchema = z
   .object({ serviceId: z.string(), panelCode: z.string().optional() })
@@ -103,21 +95,19 @@ export const testsStepSchema = z
 /** Step 2 — the clinic. Whether it offers the chosen tests is checked against clinic data on the server. */
 export const clinicStepSchema = z.object({ clinicId: z.string().min(1, "Choose a clinic") });
 
-/** Step 3 — who's being tested, mirroring eScreen's donor section (minus SSN). */
+/**
+ * Step 3 — who to contact. Pilot version: only what a representative needs to call back. The rest of eScreen's
+ * donor section (date of birth, gender, SSN, …) is collected by phone, so it never travels by email.
+ */
 export const detailsStepSchema = z
   .object({
     orderingFor: z.enum(["self", "employee"]),
     companyName: z.string().trim().max(120).optional(),
-    employeeId: z.string().trim().max(60).optional(),
     firstName: z.string().trim().min(1, "Enter a first name").max(60),
-    middleName: z.string().trim().max(60).optional(),
     lastName: z.string().trim().min(1, "Enter a last name").max(60),
-    dateOfBirth,
     phone,
-    eveningPhone: optionalPhone.optional(),
     email: z.string().trim().email("Enter a valid email address"),
-    gender: enumOf(genderOptions).optional(),
-    textConsent: z.boolean(),
+    referralSource: enumOf(referralSources).optional(),
   })
   .superRefine((step, ctx) => {
     if (step.orderingFor === "employee" && !step.companyName) {
@@ -148,6 +138,11 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
     out[key] ??= issue.message;
   }
   return out;
+}
+
+/** (617) 555-0142 from the 10 digits the schema stores. */
+export function formatOrderPhone(digits: string): string {
+  return digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : digits;
 }
 
 export function reasonLabel(value: string | undefined, options: readonly { value: string; label: string }[]) {

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ServicePageHeader } from "@/components/sections/ServicePageHeader";
+import { ServiceAtAGlance } from "@/components/sections/ServiceAtAGlance";
+import { ServiceCTA } from "@/components/sections/ServiceCTA";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Metadata } from "next";
 import { Accordion } from "@/components/ui/Accordion";
@@ -76,6 +78,25 @@ export default function DrugAndAlcoholTestingPage() {
         color="from-teal-500 to-cyan-600"
       />
 
+      <ServiceAtAGlance
+        whoNeedsIt={[
+          "New hires, as part of pre-employment screening",
+          "Employees in random, post-accident, or reasonable-suspicion programs",
+          "DOT-regulated employees (see DOT testing)",
+          "Individuals who need a test for personal reasons",
+        ]}
+        facts={[
+          { label: "Visit", value: "Walk in for urine drug tests; other collections by appointment" },
+          { label: "What to bring", value: "Photo ID, plus your employer's authorization form if they requested the test" },
+          { label: "Who pays", value: "Employer-requested tests are billed to the employer; individuals pay at the visit" },
+          {
+            label: "Results",
+            value: "Employer tests go to the employer. Personal tests: in-house results are often same-day; lab results usually take 3–5 business days",
+          },
+          { label: "Procedure", value: "Electronic chain of custody (eCCF)" },
+        ]}
+      />
+
       <section className="container-wide py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Choose a collection method
@@ -108,23 +129,10 @@ export default function DrugAndAlcoholTestingPage() {
         <Accordion items={faqs} />
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50">
-        <div className="container-wide py-12">
-          <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
-            Not sure which test you need?
-          </h2>
-          <p className="mb-6 max-w-xl text-sm text-slate-500">
-            Tell us what you&apos;re testing for and why, and we&apos;ll point you to the right
-            collection method and turnaround time.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
-          >
-            Ask us
-          </Link>
-        </div>
-      </section>
+      <ServiceCTA
+        individualText="Walk in for a urine drug test, or book other collections. Not sure which test you need? Tell us what it's for and we'll point you to the right one."
+        bookLabel="Book or ask us"
+      />
     </>
   );
 }

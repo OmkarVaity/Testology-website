@@ -7,6 +7,7 @@ import { CheckCircle2, Loader2, ShoppingCart, X } from "lucide-react";
 import { formatPrice, type DrugPanel } from "@/content/drug-catalog";
 import { siteConfig } from "@/content/site-config";
 import { panelRequestSchema, type PanelRequestValues } from "@/lib/validations";
+import { useFormTimer } from "@/lib/use-form-timer";
 
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white px-3 text-base text-slate-900 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-400 aria-[invalid=true]:border-red-400 sm:text-sm";
@@ -43,6 +44,7 @@ function RequestForm({ panel, onDone }: { panel: DrugPanel; onDone: () => void }
   const [serverError, setServerError] = useState("");
   const successRef = useRef<HTMLHeadingElement>(null);
   const price = formatPrice(panel.price);
+  const elapsed = useFormTimer();
 
   const {
     register,
@@ -65,7 +67,7 @@ function RequestForm({ panel, onDone }: { panel: DrugPanel; onDone: () => void }
       const res = await fetch("/api/panel-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, _elapsed: elapsed() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));

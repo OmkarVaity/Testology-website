@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ServicePageHeader } from "@/components/sections/ServicePageHeader";
+import { ServiceAtAGlance } from "@/components/sections/ServiceAtAGlance";
+import { ServiceCTA } from "@/components/sections/ServiceCTA";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
 
@@ -60,6 +61,21 @@ export default function VaccinesPage() {
         color="from-amber-500 to-orange-600"
       />
 
+      <ServiceAtAGlance
+        whoNeedsIt={[
+          "Healthcare and clinical staff (Hepatitis B, Tdap, MMR, flu)",
+          "School and childcare staff (Tdap, MMR)",
+          "Anyone whose immunity titer came back negative",
+          "Employers offering a seasonal flu program for their team",
+        ]}
+        facts={[
+          { label: "Visit", value: "Flu: usually walk-in. Other vaccines: by appointment" },
+          { label: "Available", value: "Flu, Hepatitis B series, Tdap, and MMR" },
+          { label: "Records", value: "You receive documentation to give your employer or school" },
+          { label: "Insurance", value: "Coverage varies by vaccine and plan; contact us before your visit" },
+        ]}
+      />
+
       <section className="container-wide py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Vaccines we administer
@@ -88,23 +104,10 @@ export default function VaccinesPage() {
         <Accordion items={faqs} />
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50">
-        <div className="container-wide py-12">
-          <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
-            Need a vaccine not listed here?
-          </h2>
-          <p className="mb-6 max-w-xl text-sm text-slate-500">
-            Let us know what your program or employer requires and we&apos;ll confirm whether we
-            can administer it on-site.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
-          >
-            Ask us
-          </Link>
-        </div>
-      </section>
+      <ServiceCTA
+        individualText="Need a vaccine for work or school? Book a visit. If you need one that isn't listed here, ask us and we'll confirm whether we can give it."
+        bookLabel="Book a vaccine"
+      />
     </>
   );
 }

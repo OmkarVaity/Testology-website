@@ -31,6 +31,30 @@ export type TeamEmail = {
   replyTo: string;
 };
 
+/**
+ * Sends a confirmation to a customer (e.g. "we received your order request"). Replies go to the team inbox.
+ * Only include what the customer entered themselves; never date of birth, SSN or results.
+ * Resolves to true only if Resend accepted the message.
+ */
+export async function sendCustomerEmail({ to, subject, text, html }: { to: string; subject: string; text: string; html: string }): Promise<boolean> {
+  const resend = resendClient();
+  if (!resend) {
+    console.error("Customer email not sent: RESEND_API_KEY is not set");
+    return false;
+  }
+  try {
+    const result = await resend.emails.send({ from: FROM, to, replyTo: TEAM_INBOX, subject, text, html });
+    if (result.error) {
+      console.error("Customer email rejected by Resend:", result.error.message);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("Customer email failed:", error instanceof Error ? error.message : error);
+    return false;
+  }
+}
+
 /** Sends to the team inbox. Resolves to true only if Resend accepted the message. */
 export async function sendTeamEmail({ kind, summary, text, replyTo }: TeamEmail): Promise<boolean> {
   const resend = resendClient();

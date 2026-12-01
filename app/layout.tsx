@@ -36,9 +36,9 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   // Resolves relative canonical/Open Graph URLs (e.g. alternates.canonical: "/clinic-locator") to the live domain.
   metadataBase: new URL(siteConfig.url),
-  title: "Testology, Inc. | Drug Testing in Boston",
+  title: "Occupational Health & Drug Testing in Boston | Testology, Inc.",
   description:
-    "Testology, Inc. in Boston offers reliable, certified drug testing services, including clinic-based, on-site, and remote collections.",
+    "Occupational health for Boston-area employers: DOT and pre-employment physicals, drug and alcohol testing programs, respirator fit testing, vaccines and titers. Clinic in Brighton, MA, plus on-site and mobile services.",
 };
 
 export default function RootLayout({

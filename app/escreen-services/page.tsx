@@ -64,7 +64,7 @@ function ServiceCard({ service, clinicCount }: { service: EscreenService; clinic
       )}
 
       <p className="mb-4 mt-auto text-xs text-slate-500">
-        Available at {clinicCount.toLocaleString()} {capabilityMeta[service.performedAt].label} nationwide.
+        {capabilityMeta[service.performedAt].availability(clinicCount)}
       </p>
 
       <div className="flex flex-wrap items-center gap-3">

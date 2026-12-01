@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ServicePageHeader } from "@/components/sections/ServicePageHeader";
+import { ServiceAtAGlance } from "@/components/sections/ServiceAtAGlance";
+import { ServiceCTA } from "@/components/sections/ServiceCTA";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
 
@@ -28,6 +29,11 @@ const physicalTypes = [
   {
     title: "Respirator clearance exams",
     description: "Medical evaluation required before an employee can be fit-tested for respirator use.",
+  },
+  {
+    title: "Vision & color vision tests",
+    description:
+      "Vision tests, including Ishihara color vision testing, for roles that require them. Can be added to any physical.",
   },
 ];
 
@@ -76,6 +82,21 @@ export default function PhysicalsPage() {
         color="from-emerald-500 to-green-600"
       />
 
+      <ServiceAtAGlance
+        whoNeedsIt={[
+          "Commercial drivers who need a DOT medical certificate",
+          "New hires in physically demanding or safety-sensitive roles",
+          "Employees who need medical clearance before wearing a respirator",
+          "Teams with an annual health screening requirement",
+        ]}
+        facts={[
+          { label: "Visit", value: "By appointment" },
+          { label: "Performed by", value: "A certified medical examiner listed on the FMCSA National Registry" },
+          { label: "What to bring", value: "Photo ID, a list of current medications, and glasses or hearing aids if you use them" },
+          { label: "DOT certificate", value: "Typically valid for up to 24 months" },
+        ]}
+      />
+
       <section className="container-wide py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Types of physicals we perform
@@ -120,23 +141,10 @@ export default function PhysicalsPage() {
         <Accordion items={faqs} />
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50">
-        <div className="container-wide py-12">
-          <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
-            Schedule a physical
-          </h2>
-          <p className="mb-6 max-w-xl text-sm text-slate-500">
-            Most physicals are by appointment only — let us know which type you need and we&apos;ll
-            get you on the calendar.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
-          >
-            Book an appointment
-          </Link>
-        </div>
-      </section>
+      <ServiceCTA
+        individualText="Physicals are by appointment. Tell us which type you need and we'll get you on the calendar."
+        bookLabel="Book a physical"
+      />
     </>
   );
 }

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { siteConfig } from "@/content/site-config";
+import { useFormTimer } from "@/lib/use-form-timer";
 import {
   labPartnershipSchema,
   labTypeOptions,
@@ -25,6 +26,7 @@ export function LabPartnershipForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverError, setServerError] = useState("");
   const successRef = useRef<HTMLHeadingElement>(null);
+  const elapsed = useFormTimer();
 
   const {
     register,
@@ -47,7 +49,7 @@ export function LabPartnershipForm() {
       const res = await fetch("/api/lab-partnership", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, _elapsed: elapsed() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));

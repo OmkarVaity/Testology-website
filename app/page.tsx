@@ -12,21 +12,23 @@ import { Benefits } from "@/components/sections/Benefits";
 import { EmployerSolutions } from "@/components/sections/EmployerSolutions";
 import { Contact } from "@/components/sections/Contact";
 
+// Order: who we are → occupational health services → employers → drug & DOT testing → how a visit works →
+// why us → popular drug panels → visiting the clinic → trust → contact.
 export default function HomePage() {
   return (
     <>
       <TrustBar />
       <Hero />
       <Services />
-      <FeaturedTests />
+      <EmployerSolutions />
       <DotTesting />
       <QuickInfoStrip />
-      <ClinicPreview />
-      {/* Clinic photo gallery ("Take a look inside") is hidden for now; add <FacilityGallery /> back here to show it. */}
       <HowItWorks />
       <Benefits />
+      <FeaturedTests />
+      <ClinicPreview />
+      {/* Clinic photo gallery ("Take a look inside") is hidden for now; add <FacilityGallery /> back here to show it. */}
       <Affiliations />
-      <EmployerSolutions />
       <Testimonials />
       <Contact />
     </>

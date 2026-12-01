@@ -8,7 +8,7 @@ export type NavItem = {
 
 export const siteConfig = {
   name: "Testology, Inc.",
-  tagline: "Certified drug testing and health screening in Brighton, MA",
+  tagline: "Occupational health and drug testing in Brighton, MA",
   url: "https://www.testology.org",
 
   contact: {
@@ -40,49 +40,65 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/testology-inc",
   },
 
-  // Primary nav — visible directly in the header
+  // Primary nav — visible directly in the header. Organized by service family (occupational health first),
+  // the way employers look for a provider.
   primaryNav: [
     {
-      label: "Drug & Alcohol Testing",
+      label: "Occupational Health",
+      href: "/occupational-health",
+      children: [
+        { label: "Physicals (DOT & Pre-Employment)", href: "/physicals" },
+        { label: "Respirator Clearance & Fit Testing", href: "/respiratory-fit-testing" },
+        { label: "Vision & Color Vision Testing", href: "/vision-testing" },
+        { label: "Vaccines", href: "/vaccines" },
+        { label: "Immunity & Titer Panels", href: "/blood-profiles/immunity-panels" },
+        { label: "Blood Work & Health Screenings", href: "/blood-profiles" },
+      ],
+    },
+    {
+      // Short label so the whole menu fits on laptop screens; alcohol testing is in the dropdown.
+      label: "Drug Testing",
       href: "/services/drug-and-alcohol-testing",
       children: [
+        { label: "Order a Test Online (Nationwide)", href: "/order" },
+        { label: "Drug & Alcohol Testing", href: "/services/drug-and-alcohol-testing" },
+        { label: "DOT Drug & Alcohol Testing", href: "/dot-testing" },
         { label: "Rapid Drug Testing", href: "/services/rapid-drug-testing" },
         { label: "Oral Fluid Testing", href: "/services/oral-fluid-testing" },
         { label: "Hair Drug Testing", href: "/services/hair-drug-testing" },
-        { label: "Mobile Drug Testing", href: "/services/mobile-drug-testing" },
+        { label: "Mobile & On-Site Testing", href: "/services/mobile-drug-testing" },
+        { label: "Event Drug Testing", href: "/event-drug-testing" },
       ],
     },
-    { label: "DOT Testing", href: "/dot-testing" },
     {
-      label: "Blood Profiles",
-      href: "/blood-profiles",
+      label: "For Employers",
+      href: "/employer-solutions",
       children: [
-        { label: "Immunity Panels", href: "/blood-profiles/immunity-panels" },
-        { label: "Specialty Blood Panels", href: "/blood-profiles/specialty-panels" },
+        { label: "Set Up an Employer Account", href: "/employer-account" },
+        { label: "Order a Test for an Employee", href: "/order" },
+        { label: "Employer Programs, TPA & Consortium", href: "/employer-solutions" },
+        { label: "Occupational Health Services", href: "/occupational-health" },
+        { label: "Industries We Serve", href: "/occupational-health#industries" },
+        { label: "On-Site & Mobile Services", href: "/services/mobile-drug-testing" },
+        { label: "Partnered Labs", href: "/partnered-labs" },
       ],
     },
-    { label: "Catalog & Pricing", href: "/catalog/drugs" },
-    { label: "Contact", href: "/contact" },
+    // Nationwide eScreen clinic search: a top-level link so first-time visitors see it without opening "More".
+    ...(features.clinicLocator ? [{ label: "Find a Clinic", href: "/clinic-locator" }] : []),
+    // Short labels so the whole menu fits on laptop screens. "Contact" is in "More"; the Book Appointment
+    // button next to the menu also goes to the contact page.
+    { label: "Pricing", href: "/catalog/drugs" },
   ] satisfies NavItem[],
 
   // Everything else — tucked into a "More" dropdown
   moreNav: [
-    { label: "Employer Solutions", href: "/employer-solutions" },
-    { label: "Physicals", href: "/physicals" },
+    { label: "Contact Us", href: "/contact" },
+    { label: "Specialty Blood Panels", href: "/blood-profiles/specialty-panels" },
     { label: "Testology Labs", href: "/testology-labs" },
-    { label: "Vaccines", href: "/vaccines" },
-    { label: "Respiratory Fit Testing", href: "/respiratory-fit-testing" },
+    { label: "Mobile Phlebotomy", href: "/mobile-phlebotomy" },
     { label: "Paramedical Services", href: "/paramedical-services" },
     { label: "Genetic Testing", href: "/genetic-testing" },
-    { label: "Mobile Phlebotomy", href: "/mobile-phlebotomy" },
-    { label: "Event Drug Testing", href: "/event-drug-testing" },
-    { label: "Partnered Labs", href: "/partnered-labs" },
     { label: "Lab Partnerships", href: "/lab-partnerships" },
-    ...(features.clinicLocator
-      ? [
-          { label: "Clinic Locator", href: "/clinic-locator" },
-          { label: "eScreen Services", href: "/escreen-services" },
-        ]
-      : []),
+    ...(features.clinicLocator ? [{ label: "eScreen Services", href: "/escreen-services" }] : []),
   ] satisfies NavItem[],
 } as const;

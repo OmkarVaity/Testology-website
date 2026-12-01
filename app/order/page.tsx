@@ -21,13 +21,13 @@ export default async function OrderPage({ searchParams }: Props) {
     <>
       {/* A compact header rather than ServicePageHeader: on a phone that one fills the first screen, and the
           form is what people came for. */}
-      <div className="bg-gradient-to-b from-primary-50/60 to-transparent">
+      <div className="bg-gradient-to-b from-primary-50/60 to-transparent print:hidden">
         <div className="container-wide max-w-4xl pb-6 pt-8 sm:pt-12">
           <p className="mb-2 text-sm font-semibold text-primary-700">Order online</p>
           <h1 className="font-display-bolt mb-2 text-3xl font-bold text-slate-900 sm:text-4xl">Order a test or physical</h1>
           <p className="max-w-2xl text-slate-600">
-            Choose your tests, pick the nearest eScreen-affiliated clinic, and we&apos;ll send you everything you need for
-            your visit.
+            Choose your tests and pick the nearest of 7,600+ clinics nationwide. There&apos;s no payment online: a
+            representative will call you and take care of everything from start to end.
           </p>
         </div>
       </div>

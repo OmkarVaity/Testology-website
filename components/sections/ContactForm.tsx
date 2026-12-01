@@ -4,9 +4,11 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validations";
+import { useFormTimer } from "@/lib/use-form-timer";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const elapsed = useFormTimer();
 
   const {
     register,
@@ -24,7 +26,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, _elapsed: elapsed() }),
       });
 
       if (!response.ok) {
@@ -60,6 +62,14 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      {/* Honeypot — off-screen and skipped by keyboard and screen readers. */}
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
+        <label>
+          Fax
+          <input type="text" tabIndex={-1} autoComplete="off" {...register("fax")} />
+        </label>
+      </div>
+
       {status === "error" && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           Something went wrong sending your message. Please try again, or call us directly at{" "}

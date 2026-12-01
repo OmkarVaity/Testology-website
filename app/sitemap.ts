@@ -7,6 +7,8 @@ import { features } from "@/lib/features";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/occupational-health",
+    "/employer-account",
     "/dot-testing",
     "/services/drug-and-alcohol-testing",
     "/services/rapid-drug-testing",
@@ -21,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/testology-labs",
     "/vaccines",
     "/respiratory-fit-testing",
+    "/vision-testing",
     "/paramedical-services",
     "/genetic-testing",
     "/mobile-phlebotomy",

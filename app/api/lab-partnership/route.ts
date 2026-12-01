@@ -3,6 +3,7 @@ import { siteConfig } from "@/content/site-config";
 import { formatPhoneNumber, labPartnershipSchema } from "@/lib/validations";
 import { sendTeamEmail } from "@/lib/team-email";
 import { logToSheet } from "@/lib/sheet-log";
+import { guardForm } from "@/lib/spam-guard";
 
 // Lab partnership inquiries: emailed to the team inbox (reply-to set to the lab's contact) and copied to the
 // "Lab partnership" tab of the Google Sheet. Only if both fail is the visitor told to call instead.
@@ -13,6 +14,9 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
+
+  const blocked = guardForm(request, body, { form: "lab-partnership" });
+  if (blocked) return blocked;
 
   const parsed = labPartnershipSchema.safeParse(body);
   if (!parsed.success) {

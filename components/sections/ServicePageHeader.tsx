@@ -14,10 +14,12 @@ import {
   Building2,
   Microscope,
   Users,
+  Eye,
   type LucideIcon,
 } from "lucide-react";
 
 const iconMap: Record<string, LucideIcon> = {
+  Eye,
   Truck,
   FlaskConical,
   Stethoscope,

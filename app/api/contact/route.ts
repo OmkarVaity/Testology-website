@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { formatPhoneNumber, contactFormSchema } from "@/lib/validations";
 import { sendTeamEmail } from "@/lib/team-email";
 import { logToSheet } from "@/lib/sheet-log";
+import { guardForm } from "@/lib/spam-guard";
 
 // Labels as shown in the contact form's "Service" dropdown.
 const SERVICE_LABELS: Record<string, string> = {
@@ -15,6 +16,9 @@ const SERVICE_LABELS: Record<string, string> = {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    const blocked = guardForm(request, body, { form: "contact" });
+    if (blocked) return blocked;
+
     const parsed = contactFormSchema.safeParse(body);
 
     if (!parsed.success) {

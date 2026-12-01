@@ -1,12 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Loader2, LocateFixed, Search } from "lucide-react";
+import { Check, Info, Loader2, LocateFixed, Search } from "lucide-react";
 import { clinicStatusMeta, type Clinic } from "@/content/clinics";
 import { clinicOffersService, type EscreenService } from "@/content/escreen-services";
 import { geocodeAddress, haversineMiles } from "@/lib/geo";
 
 const PAGE_SIZE = 8;
+
+/** "1 clinic", "3,524 clinics". */
+const countLabel = (n: number) => `${n.toLocaleString()} ${n === 1 ? "clinic" : "clinics"}`;
 
 type Origin = { lat: number; lng: number; label: string };
 
@@ -29,6 +32,8 @@ export function ClinicPicker({
   const [status, setStatus] = useState<"idle" | "searching" | "locating">("idle");
   const [searchError, setSearchError] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
+
+  const brightonOnly = services.filter((s) => s.performedAt === "testology");
 
   const eligible = useMemo(
     () => clinics.filter((c) => c.lat !== null && c.lng !== null && services.every((s) => clinicOffersService(c, s))),
@@ -147,16 +152,31 @@ export function ClinicPicker({
           {error}
         </p>
       )}
+      {/* Services we only provide in Brighton (e.g. QuantiFERON): say so, so a far-away result isn't a surprise. */}
+      {brightonOnly.length > 0 && (
+        <div className="flex gap-3 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <p>
+            <span className="font-semibold">
+              {new Intl.ListFormat("en", { type: "conjunction" }).format(brightonOnly.map((s) => s.name))}
+            </span>{" "}
+            {brightonOnly.length === 1 ? "is" : "are"} only available at our Brighton, MA clinic. Not near Boston? Go back
+            and remove {brightonOnly.length === 1 ? "it" : "them"} to see clinics near you for your other tests.
+          </p>
+        </div>
+      )}
+
       {/* The list appears below the search box; announce it so screen-reader users know results arrived. */}
       <p aria-live="polite" className="sr-only">
-        {origin ? `${ranked.length.toLocaleString()} clinics found near ${origin.label}.` : ""}
+        {origin ? `${countLabel(ranked.length)} found near ${origin.label}.` : ""}
       </p>
 
       {origin && (
         <fieldset>
           <legend className="mb-2 text-sm text-slate-500">
-            {ranked.length.toLocaleString()} clinics offer {services.length === 1 ? "this test" : "all of these tests"} —
-            nearest to {origin.label} first.
+            {countLabel(ranked.length)} {ranked.length === 1 ? "offers" : "offer"}{" "}
+            {services.length === 1 ? "this test" : "all of these tests"}
+            {ranked.length > 1 ? ` — nearest to ${origin.label} first.` : "."}
           </legend>
           <div className="space-y-2">
             {ranked.slice(0, visible).map(({ clinic, miles }) => {

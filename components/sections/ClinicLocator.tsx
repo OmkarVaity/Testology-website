@@ -382,7 +382,7 @@ export function ClinicLocator() {
               type="button"
               onClick={() => handleSiteType(option.value)}
               aria-pressed={siteType === option.value}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
+              className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
                 siteType === option.value ? "bg-primary-600 text-white" : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -394,7 +394,7 @@ export function ClinicLocator() {
           type="button"
           onClick={handlePhysicals}
           aria-pressed={physicalsOnly}
-          className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
+          className={`flex min-h-11 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
             physicalsOnly
               ? "border-primary-600 bg-primary-50 text-primary-700"
               : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -536,7 +536,7 @@ export function ClinicLocator() {
                     </div>
                     <a
                       href={`tel:${clinic.phone}`}
-                      className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:underline"
+                      className="flex min-h-10 items-center gap-1 text-xs font-medium text-primary-700 hover:underline"
                     >
                       <Phone className="h-3 w-3" />
                       {clinic.phone}
@@ -545,7 +545,7 @@ export function ClinicLocator() {
                       href={directionsUrl(clinic)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:underline"
+                      className="flex min-h-10 items-center gap-1 text-xs font-medium text-primary-700 hover:underline"
                     >
                       <Navigation className="h-3 w-3" />
                       Directions

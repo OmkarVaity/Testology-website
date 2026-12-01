@@ -4,6 +4,7 @@ import { siteConfig } from "@/content/site-config";
 import { formatPhoneNumber, panelRequestSchema } from "@/lib/validations";
 import { features } from "@/lib/features";
 import { sendTeamEmail } from "@/lib/team-email";
+import { guardForm } from "@/lib/spam-guard";
 
 // "Buy now" requests from the drug catalog, emailed to the team inbox with reply-to set to the customer,
 // so staff can answer straight from their inbox. A failed send is reported to the visitor — a purchase
@@ -16,6 +17,9 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
+
+  const blocked = guardForm(request, body, { form: "panel-request" });
+  if (blocked) return blocked;
 
   const parsed = panelRequestSchema.safeParse(body);
   if (!parsed.success) {

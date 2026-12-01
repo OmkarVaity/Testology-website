@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ServicePageHeader } from "@/components/sections/ServicePageHeader";
+import { EmployerCredentials } from "@/components/sections/EmployerCredentials";
+import { siteConfig } from "@/content/site-config";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
 
@@ -102,21 +104,33 @@ export default function EmployerSolutionsPage() {
         <Accordion items={faqs} />
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50">
-        <div className="container-wide py-12">
-          <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
-            Setting up a new program
-          </h2>
-          <p className="mb-6 max-w-xl text-sm text-slate-500">
-            Tell us your industry, headcount, and whether you fall under DOT regulation, and
-            we&apos;ll put together a program that fits.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
-          >
-            Talk to us
-          </Link>
+      <EmployerCredentials />
+
+      <section className="bg-slate-900 text-white" aria-labelledby="employer-cta">
+        <div className="container-wide flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 id="employer-cta" className="font-display-bolt mb-2 text-2xl font-semibold">
+              Setting up a new program
+            </h2>
+            <p className="max-w-xl text-slate-300">
+              Tell us your industry, headcount, and whether you fall under DOT regulation, and we&apos;ll put
+              together a program that fits.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/employer-account"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary-500 px-6 text-sm font-semibold text-white transition hover:bg-primary-400"
+            >
+              Set up an employer account
+            </Link>
+            <a
+              href={`tel:+1${siteConfig.contact.tollFree.replace(/-/g, "")}`}
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-600 px-6 text-sm font-semibold text-white transition hover:border-slate-400"
+            >
+              Call {siteConfig.contact.tollFree}
+            </a>
+          </div>
         </div>
       </section>
     </>

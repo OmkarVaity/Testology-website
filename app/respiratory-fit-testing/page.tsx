@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ServicePageHeader } from "@/components/sections/ServicePageHeader";
+import { ServiceAtAGlance } from "@/components/sections/ServiceAtAGlance";
+import { ServiceCTA } from "@/components/sections/ServiceCTA";
 import { Reveal } from "@/components/ui/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
 
@@ -66,6 +67,22 @@ export default function RespiratoryFitTestingPage() {
         color="from-sky-500 to-blue-600"
       />
 
+      <ServiceAtAGlance
+        whoNeedsIt={[
+          "Employees who wear tight-fitting respirators on the job (OSHA 1910.134)",
+          "New hires, before their first use of a respirator",
+          "Anyone switching to a different respirator make, model, style, or size",
+          "Employees with a facial change that could affect the mask's seal",
+        ]}
+        facts={[
+          { label: "Visit", value: "By appointment" },
+          { label: "Before the test", value: "An OSHA respiratory questionnaire, reviewed by a physician (medical clearance)" },
+          { label: "How often", value: "At least once a year, and whenever the respirator changes" },
+          { label: "Test types", value: "Qualitative (taste or smell) and quantitative (instrument-measured)" },
+          { label: "Good to know", value: "Facial hair that crosses the mask's seal can cause a failed test" },
+        ]}
+      />
+
       <section className="container-wide py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           What we test
@@ -111,23 +128,10 @@ export default function RespiratoryFitTestingPage() {
         <Accordion items={faqs} />
       </section>
 
-      <section className="border-t border-slate-100 bg-slate-50">
-        <div className="container-wide py-12">
-          <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
-            Scheduling annual fit testing
-          </h2>
-          <p className="mb-6 max-w-xl text-sm text-slate-500">
-            Let us know your team size and respirator type, and we&apos;ll set up a schedule that
-            keeps your program compliant year-round.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-700"
-          >
-            Ask us
-          </Link>
-        </div>
-      </section>
+      <ServiceCTA
+        individualText="Need a fit test for your job? Book a visit and let us know which respirator you'll be using."
+        bookLabel="Book a fit test"
+      />
     </>
   );
 }
