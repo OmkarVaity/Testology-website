@@ -15,7 +15,11 @@ declare global {
 
 /** Names of the custom events, in one place so the Umami dashboard stays tidy. */
 export type AnalyticsEvent =
-  | "order-step" // { step: "tests" | "clinic" | "details" | "review" }
+  // One name per step, so Umami's Funnel report (which matches on event name) can show where people drop out.
+  | "order-step-tests"
+  | "order-step-clinic"
+  | "order-step-details"
+  | "order-step-review"
   | "order-submitted" // { tests, ordering_for, heard_about, brighton_only }
   | "order-error" // { status }
   | "contact-submitted"

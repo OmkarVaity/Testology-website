@@ -217,7 +217,9 @@ export function OrderFlow({
 
   // Funnel analytics: one event each time a step is shown (lib/analytics.ts; step names only, no details).
   useEffect(() => {
-    if (!result) track("order-step", { step: STEPS[step].toLowerCase() });
+    if (result) return;
+    const events = ["order-step-tests", "order-step-clinic", "order-step-details", "order-step-review"] as const;
+    track(events[step]);
   }, [step, result]);
 
   const selectedServices = useMemo(
