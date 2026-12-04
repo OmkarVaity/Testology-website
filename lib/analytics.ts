@@ -24,6 +24,7 @@ export type AnalyticsEvent =
   | "near-you" // { result: "location" | "no-location" }
   | "near-you-order-click"
   | "near-you-search"
+  | "near-you-exact-location"
   | "call-click" // { page }
   | "email-click"; // { page }
 

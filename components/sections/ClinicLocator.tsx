@@ -12,7 +12,7 @@ import {
   type SiteTypeFilter,
 } from "@/content/clinics";
 import { useClinics } from "@/lib/use-clinics";
-import { useVisitorLocation } from "@/lib/use-visitor-location";
+import { describeLocation, useVisitorLocation } from "@/lib/use-visitor-location";
 import { ORDERING_ENABLED, orderUrl } from "@/lib/order-links";
 import { capabilityMeta, clinicOffersService, getService } from "@/content/escreen-services";
 import { geocodeAddress, haversineMiles } from "@/lib/geo";
@@ -131,7 +131,7 @@ export function ClinicLocator() {
   const approxLocation = useMemo<UserLocation | null>(
     () =>
       visitorLocation && !approxDismissed
-        ? { lat: visitorLocation.lat, lng: visitorLocation.lng, label: `${visitorLocation.label} (approximate)` }
+        ? { lat: visitorLocation.lat, lng: visitorLocation.lng, label: describeLocation(visitorLocation) }
         : null,
     [visitorLocation, approxDismissed],
   );

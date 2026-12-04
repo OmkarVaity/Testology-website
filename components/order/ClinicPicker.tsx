@@ -5,7 +5,7 @@ import { Check, Info, Loader2, LocateFixed, Search } from "lucide-react";
 import { clinicStatusMeta, type Clinic } from "@/content/clinics";
 import { clinicOffersService, type EscreenService } from "@/content/escreen-services";
 import { geocodeAddress, haversineMiles } from "@/lib/geo";
-import { useVisitorLocation } from "@/lib/use-visitor-location";
+import { describeLocation, useVisitorLocation } from "@/lib/use-visitor-location";
 
 const PAGE_SIZE = 8;
 
@@ -35,7 +35,7 @@ export function ClinicPicker({
   const { location: visitorLocation } = useVisitorLocation();
   const origin: Origin | null =
     searchedOrigin ??
-    (visitorLocation ? { lat: visitorLocation.lat, lng: visitorLocation.lng, label: `${visitorLocation.label} (approximate)` } : null);
+    (visitorLocation ? { lat: visitorLocation.lat, lng: visitorLocation.lng, label: describeLocation(visitorLocation) } : null);
   const [status, setStatus] = useState<"idle" | "searching" | "locating">("idle");
   const [searchError, setSearchError] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
