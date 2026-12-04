@@ -133,7 +133,7 @@ export function decodeClinic([name, phone, address, city, state, zip, mask, lat,
   };
 }
 
-export function directionsUrl(clinic: Clinic): string {
+export function directionsUrl(clinic: Pick<Clinic, "address" | "city" | "state" | "zip">): string {
   const destination = `${clinic.address}, ${clinic.city}, ${clinic.state} ${clinic.zip}`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }

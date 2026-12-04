@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validations";
 import { useFormTimer } from "@/lib/use-form-timer";
+import { track } from "@/lib/analytics";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -33,6 +34,7 @@ export function ContactForm() {
         throw new Error("Submission failed");
       }
 
+      track("contact-submitted");
       setStatus("success");
       reset();
     } catch (error) {

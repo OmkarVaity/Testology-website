@@ -5,6 +5,7 @@ import { Check, Info, Loader2, LocateFixed, Search } from "lucide-react";
 import { clinicStatusMeta, type Clinic } from "@/content/clinics";
 import { clinicOffersService, type EscreenService } from "@/content/escreen-services";
 import { geocodeAddress, haversineMiles } from "@/lib/geo";
+import { useVisitorLocation } from "@/lib/use-visitor-location";
 
 const PAGE_SIZE = 8;
 
@@ -28,7 +29,13 @@ export function ClinicPicker({
   error?: string;
 }) {
   const [query, setQuery] = useState("");
-  const [origin, setOrigin] = useState<Origin | null>(null);
+  const [searchedOrigin, setOrigin] = useState<Origin | null>(null);
+  // Until the visitor searches, list clinics near their approximate location (from their connection), so the
+  // nearest options are already on screen. A search or "Use my location" replaces it.
+  const { location: visitorLocation } = useVisitorLocation();
+  const origin: Origin | null =
+    searchedOrigin ??
+    (visitorLocation ? { lat: visitorLocation.lat, lng: visitorLocation.lng, label: `${visitorLocation.label} (approximate)` } : null);
   const [status, setStatus] = useState<"idle" | "searching" | "locating">("idle");
   const [searchError, setSearchError] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -40,12 +47,14 @@ export function ClinicPicker({
     [clinics, services],
   );
 
+  const originLat = origin?.lat;
+  const originLng = origin?.lng;
   const ranked = useMemo(() => {
-    if (!origin) return [];
+    if (originLat === undefined || originLng === undefined) return [];
     return eligible
-      .map((clinic) => ({ clinic, miles: haversineMiles(origin, { lat: clinic.lat!, lng: clinic.lng! }) }))
+      .map((clinic) => ({ clinic, miles: haversineMiles({ lat: originLat, lng: originLng }, { lat: clinic.lat!, lng: clinic.lng! }) }))
       .sort((a, b) => a.miles - b.miles);
-  }, [eligible, origin]);
+  }, [eligible, originLat, originLng]);
 
   const selected = clinics.find((c) => c.id === selectedId) ?? null;
   const selectedIsEligible = !!selected && eligible.includes(selected);

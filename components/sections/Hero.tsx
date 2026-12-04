@@ -56,9 +56,9 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="max-w-xl text-lg leading-relaxed text-slate-600"
             >
-              Occupational health for Boston-area employers and their teams: pre-employment and DOT
-              physicals, drug and alcohol testing programs, respirator fit testing, vision and color
-              vision tests, vaccines, and titers. Walk-ins welcome for drug tests, with upfront pricing.
+              Occupational health for employers and their teams: pre-employment and DOT physicals,
+              drug and alcohol testing programs, respirator fit testing, vision tests, vaccines, and
+              titers. At our Brighton, MA clinic or 7,600+ partner clinics nationwide, with upfront pricing.
             </motion.p>
 
             <motion.div
@@ -105,7 +105,7 @@ export function Hero() {
                 className="group inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-800"
               >
                 <MapPin className="h-5 w-5" aria-hidden />
-                Not near Boston? Order a test at a clinic near you
+                Order a test at a clinic near you, anywhere in the US
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
               <Link
@@ -130,8 +130,8 @@ export function Hero() {
               </div>
               <div className="h-4 w-px bg-slate-300" />
               <div className="flex items-center gap-2 text-sm text-slate-600">
-                <MapPin className="h-4 w-4 text-primary-600" />
-                <span>Brighton, MA</span>
+                <MapPin className="h-4 w-4 text-primary-600" aria-hidden />
+                <span>Brighton, MA + 7,600+ clinics nationwide</span>
               </div>
             </motion.div>
           </div>

@@ -26,6 +26,7 @@ import {
 } from "@/lib/ordering";
 import { useClinics } from "@/lib/use-clinics";
 import { useFormTimer } from "@/lib/use-form-timer";
+import { track } from "@/lib/analytics";
 import { ClinicPicker } from "./ClinicPicker";
 
 type Item = { serviceId: string; panelCode?: string };
@@ -214,6 +215,11 @@ export function OrderFlow({
     headingRef.current?.focus({ preventScroll: true });
   }, [step, result]);
 
+  // Funnel analytics: one event each time a step is shown (lib/analytics.ts; step names only, no details).
+  useEffect(() => {
+    if (!result) track("order-step", { step: STEPS[step].toLowerCase() });
+  }, [step, result]);
+
   const selectedServices = useMemo(
     () => items.map((i) => getService(i.serviceId)).filter((s): s is EscreenService => !!s),
     [items],
@@ -309,10 +315,17 @@ export function OrderFlow({
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok) {
+        track("order-submitted", {
+          tests: items.length,
+          ordering_for: details.orderingFor,
+          heard_about: details.referralSource || "not-given",
+          brighton_only: selectedServices.some((s) => s.performedAt === "testology"),
+        });
         setResult({ reference: body.reference, emailedCopy: body.emailedCopy === true });
         topRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         return;
       }
+      track("order-error", { status: res.status });
       // Send the visitor back to the step with the first problem the server found.
       const fields: Record<string, string> = body.fields ?? {};
       const firstKey = Object.keys(fields)[0];

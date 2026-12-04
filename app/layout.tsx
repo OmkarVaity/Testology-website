@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { AnnouncementDialog } from "@/components/layout/AnnouncementDialog";
+import { Analytics } from "@/components/Analytics";
 import { StructuredData } from "@/components/StructuredData";
 import { MotionPreferences } from "@/components/MotionPreferences";
 import { siteConfig } from "@/content/site-config";
@@ -36,9 +37,9 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   // Resolves relative canonical/Open Graph URLs (e.g. alternates.canonical: "/clinic-locator") to the live domain.
   metadataBase: new URL(siteConfig.url),
-  title: "Occupational Health & Drug Testing in Boston | Testology, Inc.",
+  title: "Occupational Health & Drug Testing | Boston & Nationwide | Testology, Inc.",
   description:
-    "Occupational health for Boston-area employers: DOT and pre-employment physicals, drug and alcohol testing programs, respirator fit testing, vaccines and titers. Clinic in Brighton, MA, plus on-site and mobile services.",
+    "Occupational health and drug testing for employers and individuals: DOT and pre-employment physicals, drug and alcohol testing, respirator fit testing, vaccines and titers. Our Brighton, MA clinic plus 7,600+ partner clinics nationwide, with online ordering.",
 };
 
 export default function RootLayout({
@@ -63,6 +64,7 @@ export default function RootLayout({
           <Footer />
           <MobileActionBar />
           <AnnouncementDialog />
+          <Analytics />
         </MotionPreferences>
       </body>
     </html>

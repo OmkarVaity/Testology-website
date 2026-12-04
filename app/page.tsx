@@ -11,6 +11,8 @@ import { DotTesting } from "@/components/sections/DotTesting";
 import { Benefits } from "@/components/sections/Benefits";
 import { EmployerSolutions } from "@/components/sections/EmployerSolutions";
 import { Contact } from "@/components/sections/Contact";
+import { NearYou } from "@/components/sections/NearYou";
+import { features } from "@/lib/features";
 
 // Order: who we are → occupational health services → employers → drug & DOT testing → how a visit works →
 // why us → popular drug panels → visiting the clinic → trust → contact.
@@ -19,6 +21,8 @@ export default function HomePage() {
     <>
       <TrustBar />
       <Hero />
+      {/* "Near Brookline, MA": the closest clinics to the visitor, so out-of-town visitors see their own area. */}
+      {features.clinicLocator && <NearYou />}
       <Services />
       <EmployerSolutions />
       <DotTesting />

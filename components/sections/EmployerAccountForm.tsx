@@ -7,6 +7,7 @@ import type { z } from "zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { siteConfig } from "@/content/site-config";
 import { useFormTimer } from "@/lib/use-form-timer";
+import { track } from "@/lib/analytics";
 import {
   dotAgencyOptions,
   employeeCountOptions,
@@ -66,6 +67,8 @@ export function EmployerAccountForm() {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error ?? "");
       }
+      // Multiple-choice answers only; nothing the employer typed.
+      track("employer-account-submitted", { program: values.programType, size: values.employeeCount });
       setStatus("success");
     } catch (err) {
       setServerError(

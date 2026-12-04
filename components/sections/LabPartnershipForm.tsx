@@ -7,6 +7,7 @@ import type { z } from "zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { siteConfig } from "@/content/site-config";
 import { useFormTimer } from "@/lib/use-form-timer";
+import { track } from "@/lib/analytics";
 import {
   labPartnershipSchema,
   labTypeOptions,
@@ -55,6 +56,7 @@ export function LabPartnershipForm() {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error ?? "");
       }
+      track("lab-partnership-submitted");
       setStatus("success");
     } catch (err) {
       setServerError(

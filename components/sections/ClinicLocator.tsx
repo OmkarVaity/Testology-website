@@ -12,6 +12,7 @@ import {
   type SiteTypeFilter,
 } from "@/content/clinics";
 import { useClinics } from "@/lib/use-clinics";
+import { useVisitorLocation } from "@/lib/use-visitor-location";
 import { ORDERING_ENABLED, orderUrl } from "@/lib/order-links";
 import { capabilityMeta, clinicOffersService, getService } from "@/content/escreen-services";
 import { geocodeAddress, haversineMiles } from "@/lib/geo";
@@ -122,7 +123,19 @@ export function ClinicLocator() {
 
   const currentLookup = lookup && lookup.query === activeQuery && lookup.attempt === attempt ? lookup : null;
   const searching = !!activeQuery && !currentLookup;
-  const userLocation = activeQuery ? (currentLookup?.location ?? null) : geoLocation;
+  // With no search yet, start near the visitor's approximate location (from their connection), like other
+  // clinic finders do. A typed search or "Use my location" always wins; "Clear" turns it off.
+  const { location: visitorLocation } = useVisitorLocation();
+  const [approxDismissed, setApproxDismissed] = useState(false);
+  // Memoized: a new object each render would re-run the distance sort and re-fit the map every time.
+  const approxLocation = useMemo<UserLocation | null>(
+    () =>
+      visitorLocation && !approxDismissed
+        ? { lat: visitorLocation.lat, lng: visitorLocation.lng, label: `${visitorLocation.label} (approximate)` }
+        : null,
+    [visitorLocation, approxDismissed],
+  );
+  const userLocation = activeQuery ? (currentLookup?.location ?? null) : (geoLocation ?? approxLocation);
   const errorMessage = activeQuery ? (currentLookup?.error ?? "") : geoError;
 
   const presentStatuses = useMemo(() => {
@@ -248,6 +261,7 @@ export function ClinicLocator() {
 
   function handleClear() {
     setQuery("");
+    setApproxDismissed(true);
     setGeoLocation(null);
     setGeoError("");
     resetResults();

@@ -114,7 +114,8 @@ export function Services() {
           </h2>
           <p className="text-lg text-slate-600">
             Everything employers and their teams need, from pre-employment physicals and drug testing to
-            fit testing, vaccines, and immunity checks, in one clinic or on-site.
+            fit testing, vaccines, and immunity checks: at our Brighton clinic, 7,600+ clinics nationwide, or
+            on-site.
           </p>
         </motion.div>
 
