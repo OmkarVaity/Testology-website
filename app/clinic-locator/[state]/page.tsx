@@ -30,10 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stats = statsFor(state.clinics);
   const count = stats.total.toLocaleString();
   return {
-    title: `eScreen Drug Testing Clinics in ${state.name} (${count} Locations) | Testology, Inc.`,
+    title: `Drug Testing Clinics in ${state.name} (${count} Locations) | Testology, Inc.`,
     description:
-      `Find ${count} eScreen-affiliated drug testing clinics in ${state.name}` +
-      ` — ${stats.onsite.toLocaleString()} with eScreen on site and ${stats.physicals.toLocaleString()} offering DOT and employment physicals.` +
+      `Find ${count} Testology partner clinics for drug testing in ${state.name}:` +
+      ` ${stats.onsite.toLocaleString()} full-service partner clinics and ${stats.physicals.toLocaleString()} offering DOT and employment physicals.` +
       " Browse by city or search by zip code.",
     alternates: { canonical: statePath(state) },
   };
@@ -58,11 +58,11 @@ export default async function StateClinicsPage({ params }: Props) {
         ]}
       />
       <ServicePageHeader
-        eyebrow="eScreen network"
-        title={`eScreen drug testing clinics in ${state.name}`}
+        eyebrow="Testology network"
+        title={`Drug testing clinics in ${state.name}`}
         intro={
-          `${stats.total.toLocaleString()} eScreen-affiliated clinics across ${cityCount.toLocaleString()} ` +
-          `${cityCount === 1 ? "city" : "cities"} in ${state.name}: ${stats.onsite.toLocaleString()} collect with eScreen on site, ` +
+          `${stats.total.toLocaleString()} Testology partner clinics across ${cityCount.toLocaleString()} ` +
+          `${cityCount === 1 ? "city" : "cities"} in ${state.name}: ${stats.onsite.toLocaleString()} are full-service partner clinics that collect on site, ` +
           `${stats.lab.toLocaleString()} are LabCorp, Quest and other lab partner sites, and ${stats.physicals.toLocaleString()} offer physicals.`
         }
         iconName="Building2"

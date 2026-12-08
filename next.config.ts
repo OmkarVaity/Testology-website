@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       { source: "/catalog", destination: "/catalog/drugs", permanent: false },
       { source: "/catalog/panels", destination: "/blood-profiles", permanent: false },
       { source: "/catalog/peptides", destination: "/catalog/drugs", permanent: false },
+      // Renamed so the site promotes Testology's own partner network rather than a single provider.
+      { source: "/escreen-services", destination: "/nationwide-services", permanent: true },
       ...legacyRedirects(),
     ];
   },

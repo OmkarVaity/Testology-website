@@ -8,6 +8,7 @@ import {
   directionsUrl,
   matchesFilters,
   siteTypeOptions,
+  visibleStatuses,
   type ClinicStatus,
   type SiteTypeFilter,
 } from "@/content/clinics";
@@ -77,7 +78,7 @@ export function ClinicLocator() {
   const radius = parseRadius(searchParams.get("radius"));
   const siteType = parseSiteType(searchParams.get("type"));
   const physicalsOnly = searchParams.get("physicals") === "1";
-  // Set by "Find a clinic" on /escreen-services: only clinics that can perform that test.
+  // Set by "Find a clinic" on /nationwide-services: only clinics that can perform that test.
   const service = getService(searchParams.get("service"));
   const filtersActive = siteType !== "all" || physicalsOnly || !!service;
 
@@ -378,7 +379,7 @@ export function ClinicLocator() {
             <span className="text-primary-700">({capabilityMeta[service.performedAt].label})</span>
           </p>
           <div className="flex items-center gap-3 text-xs font-semibold">
-            <Link href="/escreen-services" className="text-primary-700 hover:underline">
+            <Link href="/nationwide-services" className="text-primary-700 hover:underline">
               Change test
             </Link>
             <button type="button" onClick={handleClearService} className="text-slate-500 hover:underline">
@@ -445,7 +446,7 @@ export function ClinicLocator() {
           ) : (
             <>
               <span className="font-semibold text-slate-700">{mappableClinics.length.toLocaleString()}</span>{" "}
-              {filtersActive ? "matching" : "eScreen-affiliated"} clinics nationwide. Search to sort them by distance
+              {filtersActive ? "matching" : "Testology partner"} clinics nationwide. Search to sort them by distance
               from you.
             </>
           )}
@@ -544,7 +545,7 @@ export function ClinicLocator() {
 
                   <div className="flex items-center gap-4 px-4 pb-3 pt-2">
                     <div className="flex items-center gap-1">
-                      {clinic.statuses.map((s) => (
+                      {visibleStatuses(clinic).map((s) => (
                         <ClinicStatusIcon key={s} status={s} size="sm" />
                       ))}
                     </div>

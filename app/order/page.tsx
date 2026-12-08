@@ -5,7 +5,7 @@ import { ORDERING_ENABLED } from "@/lib/order-links";
 
 export const metadata: Metadata = {
   title: "Order a Drug Test or Physical | Testology, Inc.",
-  description: "Order a drug test, physical or occupational health service at an eScreen-affiliated clinic near you.",
+  description: "Order a drug test, physical or occupational health service at a Testology partner clinic near you.",
   // A checkout flow has nothing for search engines to index.
   robots: { index: false, follow: true },
 };

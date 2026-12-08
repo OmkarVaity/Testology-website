@@ -2,7 +2,7 @@
 // Everything here is plain HTML, so search engines see every clinic's name, address and phone.
 import Link from "next/link";
 import { ChevronRight, MapPin } from "lucide-react";
-import { clinicStatusMeta, directionsUrl, type Clinic } from "@/content/clinics";
+import { clinicStatusMeta, directionsUrl, visibleStatuses, type Clinic } from "@/content/clinics";
 import { siteConfig } from "@/content/site-config";
 import type { ClinicStats } from "@/lib/clinic-directory";
 import { ORDERING_ENABLED, orderUrl } from "@/lib/order-links";
@@ -47,8 +47,8 @@ export function DirectoryBreadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 
 export function DirectoryStats({ stats }: { stats: ClinicStats }) {
   const items = [
-    { value: stats.total, label: "eScreen-affiliated clinics" },
-    { value: stats.onsite, label: clinicStatusMeta.installed.label },
+    { value: stats.total, label: "Testology partner clinics" },
+    { value: stats.onsite, label: "Full-service partner clinics" },
     { value: stats.lab, label: `${clinicStatusMeta.electronicChain.label}s` },
     { value: stats.physicals, label: "Offer physicals" },
   ];
@@ -87,7 +87,7 @@ export function DirectoryClinicList({ clinics }: { clinics: Clinic[] }) {
               {clinic.address}, {clinic.city}, {clinic.state} {clinic.zip}
             </address>
             <p className="mt-1 text-xs text-slate-600">
-              {clinic.statuses.map((s, i) => (
+              {visibleStatuses(clinic).map((s, i) => (
                 <span key={s}>
                   {i > 0 && <span className="text-slate-300"> · </span>}
                   <span className="status-dot" style={{ color: clinicStatusMeta[s].color }} aria-hidden />

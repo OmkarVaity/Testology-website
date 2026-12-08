@@ -16,10 +16,10 @@ import { ORDERING_ENABLED } from "@/lib/order-links";
 import { features } from "@/lib/features";
 
 export const metadata: Metadata = {
-  title: "eScreen Drug Tests, Physicals & Occupational Health Services | Testology, Inc.",
+  title: "Drug Tests, Physicals & Occupational Health Services Nationwide | Testology, Inc.",
   description:
-    "Non-DOT urine, hair, oral fluid and breath alcohol tests, DOT and non-DOT physicals, lift tests, respirator fit tests and vision screenings at eScreen-affiliated clinics nationwide.",
-  alternates: { canonical: "/escreen-services" },
+    "Non-DOT urine, hair, oral fluid and breath alcohol tests, DOT and non-DOT physicals, lift tests, respirator fit tests and vision screenings at 7,600+ Testology partner clinics nationwide.",
+  alternates: { canonical: "/nationwide-services" },
 };
 
 function ServiceCard({ service, clinicCount }: { service: EscreenService; clinicCount: number }) {
@@ -107,9 +107,9 @@ export default function EscreenServicesPage() {
   return (
     <>
       <ServicePageHeader
-        eyebrow="eScreen network"
+        eyebrow="Testology network"
         title="Drug tests & occupational health services"
-        intro={`Order non-DOT drug and alcohol tests, physicals and occupational health screenings at ${clinics.length.toLocaleString()} eScreen-affiliated clinics nationwide — then pick the clinic closest to you.`}
+        intro={`Order non-DOT drug and alcohol tests, physicals and occupational health screenings at ${clinics.length.toLocaleString()} Testology partner clinics nationwide, then pick the clinic closest to you.`}
         iconName="Microscope"
       />
 

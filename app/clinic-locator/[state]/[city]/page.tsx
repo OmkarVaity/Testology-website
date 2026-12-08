@@ -39,10 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stats = statsFor(city.clinics);
   const place = `${city.name}, ${city.stateAbbr}`;
   return {
-    title: `eScreen Drug Testing Clinics in ${place} (${stats.total} Locations) | Testology, Inc.`,
+    title: `Drug Testing Clinics in ${place} (${stats.total} Locations) | Testology, Inc.`,
     description:
-      `${stats.total} eScreen-affiliated drug testing clinics in ${place}` +
-      ` — ${stats.onsite} with eScreen on site, ${stats.lab} lab partner sites and ${stats.physicals} offering physicals.` +
+      `${stats.total} Testology partner clinics for drug testing in ${place}:` +
+      ` ${stats.onsite} full-service partner clinics, ${stats.lab} lab partner sites and ${stats.physicals} offering physicals.` +
       " Addresses, phone numbers and directions.",
     alternates: { canonical: cityPath(city) },
   };
@@ -73,11 +73,11 @@ export default async function CityClinicsPage({ params }: Props) {
         ]}
       />
       <ServicePageHeader
-        eyebrow={`eScreen network · ${state.name}`}
-        title={`eScreen drug testing clinics in ${place}`}
+        eyebrow={`Testology network · ${state.name}`}
+        title={`Drug testing clinics in ${place}`}
         intro={
-          `There are ${plural(stats.total, "eScreen-affiliated clinic", "eScreen-affiliated clinics")} in ${city.name}: ` +
-          `${stats.onsite} collect with eScreen on site, ${stats.lab} ${stats.lab === 1 ? "is a" : "are"} LabCorp, Quest or other lab partner ` +
+          `There ${stats.total === 1 ? "is" : "are"} ${plural(stats.total, "Testology partner clinic", "Testology partner clinics")} in ${city.name}: ` +
+          `${stats.onsite} ${stats.onsite === 1 ? "is a full-service partner clinic" : "are full-service partner clinics"} that collect on site, ${stats.lab} ${stats.lab === 1 ? "is a" : "are"} LabCorp, Quest or other lab partner ` +
           `${stats.lab === 1 ? "site" : "sites"}, and ${stats.physicals} offer DOT and employment physicals.`
         }
         iconName="Building2"

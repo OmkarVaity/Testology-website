@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Info, Loader2, LocateFixed, Search } from "lucide-react";
-import { clinicStatusMeta, type Clinic } from "@/content/clinics";
+import { clinicTypeLabels, type Clinic } from "@/content/clinics";
 import { clinicOffersService, type EscreenService } from "@/content/escreen-services";
 import { geocodeAddress, haversineMiles } from "@/lib/geo";
 import { describeLocation, useVisitorLocation } from "@/lib/use-visitor-location";
@@ -216,7 +216,7 @@ export function ClinicPicker({
                       {clinic.address}, {clinic.city}, {clinic.state} {clinic.zip} · {clinic.phone}
                     </span>
                     <span className="mt-1 block text-xs text-slate-600">
-                      {clinic.statuses.map((s) => clinicStatusMeta[s].label).join(" · ")}
+                      {clinicTypeLabels(clinic).join(" · ")}
                     </span>
                   </span>
                   {isSelected && <Check className="mt-1 h-4 w-4 shrink-0 text-primary-600" aria-hidden />}

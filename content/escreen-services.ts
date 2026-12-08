@@ -17,15 +17,15 @@ export const capabilityMeta: Record<
   { label: string; matches: (clinic: Clinic) => boolean; availability: (clinicCount: number) => string }
 > = {
   onsite: {
-    label: "eScreen on-site clinics",
+    label: "partner clinics",
     matches: (c) => c.statuses.includes("installed") || c.statuses.includes("installedPremium"),
-    availability: (n) => `Available at ${n.toLocaleString()} eScreen on-site clinics nationwide.`,
+    availability: (n) => `Available at ${n.toLocaleString()} partner clinics nationwide.`,
   },
   onsiteOrLab: {
-    label: "eScreen on-site clinics and lab partner sites",
+    label: "partner clinics and lab partner sites",
     matches: (c) =>
       c.statuses.includes("installed") || c.statuses.includes("installedPremium") || c.statuses.includes("electronicChain"),
-    availability: (n) => `Available at ${n.toLocaleString()} eScreen on-site clinics and lab partner sites nationwide.`,
+    availability: (n) => `Available at ${n.toLocaleString()} partner clinics and lab partner sites nationwide.`,
   },
   physicals: {
     label: "clinics that perform physicals",
@@ -205,7 +205,7 @@ export const escreenServices: EscreenService[] = [
     name: "eCup+ rapid urine screen",
     escreenName: "eCup+ urine rapid screen",
     description:
-      "eScreen's rapid urine cup, read at the clinic for a faster screening result. Non-negative screens are sent to a lab for confirmation.",
+      "A rapid urine cup read at the clinic for a faster screening result. Non-negative screens are sent to a lab for confirmation.",
     specimen: "Urine",
     performedAt: "onsite",
     capabilityConfirmed: false,

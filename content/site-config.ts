@@ -83,7 +83,7 @@ export const siteConfig = {
         { label: "Partnered Labs", href: "/partnered-labs" },
       ],
     },
-    // Nationwide eScreen clinic search: a top-level link so first-time visitors see it without opening "More".
+    // Nationwide partner clinic search: a top-level link so first-time visitors see it without opening "More".
     ...(features.clinicLocator ? [{ label: "Find a Clinic", href: "/clinic-locator" }] : []),
     // Short labels so the whole menu fits on laptop screens. "Contact" is in "More"; the Book Appointment
     // button next to the menu also goes to the contact page.
@@ -99,6 +99,6 @@ export const siteConfig = {
     { label: "Paramedical Services", href: "/paramedical-services" },
     { label: "Genetic Testing", href: "/genetic-testing" },
     { label: "Lab Partnerships", href: "/lab-partnerships" },
-    ...(features.clinicLocator ? [{ label: "eScreen Services", href: "/escreen-services" }] : []),
+    ...(features.clinicLocator ? [{ label: "Nationwide Services", href: "/nationwide-services" }] : []),
   ] satisfies NavItem[],
 } as const;

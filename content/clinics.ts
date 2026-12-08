@@ -32,40 +32,42 @@ export type Clinic = {
 export type ClinicRecord = Omit<Clinic, "id">;
 
 /**
- * `label`/`description` are what visitors see; `escreenName` is eScreen's own legend term, kept for reference
- * when matching new exports.
+ * `label`/`description` are what visitors see. They describe Testology's partner network in our own words (the
+ * network isn't limited to one provider). `escreenName` is the source data's own legend term, kept only for
+ * matching new exports; never show it.
  */
 export const clinicStatusMeta: Record<
   ClinicStatus,
   { label: string; description: string; escreenName: string; color: string }
 > = {
   installed: {
-    label: "eScreen on-site",
-    description: "Collects drug tests with eScreen's system on site — typically urgent care and occupational health clinics.",
+    label: "Partner clinic",
+    description:
+      "A Testology partner clinic that collects drug tests on site with electronic chain of custody, typically an urgent care or occupational health clinic.",
     escreenName: "Installed",
     color: "#16a34a",
   },
   installedPremium: {
-    label: "eScreen on-site (higher fee)",
-    description: "An eScreen on-site clinic that may charge a higher collection fee.",
+    label: "Partner clinic (higher fee)",
+    description: "A Testology partner clinic that may charge a higher collection fee.",
     escreenName: "Installed $$$",
     color: "#16a34a",
   },
   uninstalledInNetwork: {
     label: "In network (paper forms)",
-    description: "In eScreen's network, but collects with paper custody forms rather than eScreen's system.",
+    description: "In our partner network, but collects with paper custody forms rather than electronically.",
     escreenName: "Uninstalled in Network",
     color: "#ca8a04",
   },
   electronicChain: {
     label: "Lab partner site",
-    description: "A LabCorp, Quest or other lab location that receives eScreen orders electronically.",
+    description: "A LabCorp, Quest or other lab location that receives our orders electronically.",
     escreenName: "Electronic Chain",
     color: "#16a34a",
   },
   outOfNetwork: {
     label: "Out of network",
-    description: "Not in eScreen's network.",
+    description: "Not currently in our partner network.",
     escreenName: "Out of Network",
     color: "#dc2626",
   },
@@ -77,11 +79,26 @@ export const clinicStatusMeta: Record<
   },
 };
 
+/**
+ * The statuses to show for a clinic. Our own clinic isn't a "partner clinic (higher fee)", which is how the
+ * source data classifies it, so those are hidden for it and lists show "Testology's own clinic" instead
+ * (see clinicTypeLabels). Filters and capability checks still use the full `statuses`.
+ */
+export function visibleStatuses(clinic: Pick<Clinic, "statuses" | "featured">): ClinicStatus[] {
+  return clinic.featured ? clinic.statuses.filter((s) => s !== "installed" && s !== "installedPremium") : clinic.statuses;
+}
+
+/** Labels for a clinic's type, e.g. ["Partner clinic", "Physicals"] or ["Testology's own clinic", "Physicals"]. */
+export function clinicTypeLabels(clinic: Pick<Clinic, "statuses" | "featured">): string[] {
+  const labels = visibleStatuses(clinic).map((s) => clinicStatusMeta[s].label);
+  return clinic.featured ? ["Testology's own clinic", ...labels] : labels;
+}
+
 export type SiteTypeFilter = "all" | "onsite" | "lab";
 
 export const siteTypeOptions: { value: SiteTypeFilter; label: string }[] = [
   { value: "all", label: "All sites" },
-  { value: "onsite", label: "eScreen on-site" },
+  { value: "onsite", label: "Partner clinics" },
   { value: "lab", label: "Lab partner sites" },
 ];
 

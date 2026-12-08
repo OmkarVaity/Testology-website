@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/event-drug-testing",
     "/partnered-labs",
     "/lab-partnerships",
-    ...(features.clinicLocator ? ["/clinic-locator", "/escreen-services"] : []),
+    ...(features.clinicLocator ? ["/clinic-locator", "/nationwide-services"] : []),
     "/catalog/drugs",
     "/contact",
     "/privacy-policy",
