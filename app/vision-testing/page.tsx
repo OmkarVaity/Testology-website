@@ -82,7 +82,7 @@ export default function VisionTestingPage() {
         ]}
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">Tests we provide</h2>
         <div className="grid gap-6 md:grid-cols-2">
           {tests.map((test, index) => (
@@ -96,7 +96,7 @@ export default function VisionTestingPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Roles that often require a color vision test
         </h2>
@@ -115,7 +115,7 @@ export default function VisionTestingPage() {
         </ul>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">Frequently asked questions</h2>
         <p className="mb-6 max-w-xl text-sm text-slate-500">What to know before your vision test.</p>
         <Accordion items={faqs} />

@@ -53,7 +53,9 @@ export function TestFinder() {
           <button
             key={key}
             onClick={() => setSelected(key)}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            type="button"
+            aria-pressed={selected === key}
+            className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-semibold transition ${
               selected === key
                 ? "bg-primary-600 text-white"
                 : "bg-primary-50 text-primary-700 hover:bg-primary-100"
@@ -73,7 +75,7 @@ export function TestFinder() {
           </div>
           <Link
             href={result.href}
-            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 transition hover:text-primary-700"
+            className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary-600 transition hover:text-primary-700"
           >
             View this test
             <ArrowRight className="h-3.5 w-3.5" />

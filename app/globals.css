@@ -95,6 +95,46 @@ html {
   }
 }
 
+/* Swipeable rows on phones (e.g. reviews): still scrollable, just without the scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Call / Directions / Order links on clinic directory rows: a 40px pill on phones, a plain link from 640px up. */
+.clinic-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 2.5rem;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--color-primary-100);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--color-primary-50) 50%, transparent);
+}
+.clinic-action:hover {
+  text-decoration: underline;
+}
+@media (min-width: 640px) {
+  .clinic-action {
+    min-height: 0;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+  }
+}
+
+/* Bigger map zoom buttons on touch screens (Leaflet's default is 30px). Extra class beats leaflet.css order. */
+.leaflet-container.leaflet-touch .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 22px;
+}
+
 /* Clinic status marker on directory pages; set `color` inline to the status color. */
 .status-dot {
   display: inline-block;

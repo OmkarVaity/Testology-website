@@ -354,12 +354,13 @@ export function ClinicLocator() {
             Use my location
           </button>
 
-          <label className="flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600">
-            <span className="whitespace-nowrap">Within</span>
+          <label className="flex h-12 min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600">
+            {/* "Within" is read out on phones but only shown from sm up, so the row fits a 375px screen. */}
+            <span className="sr-only whitespace-nowrap sm:not-sr-only">Within</span>
             <select
               value={radius}
               onChange={(e) => handleRadius(e.target.value)}
-              className="h-full bg-transparent font-semibold text-slate-900 focus:outline-none"
+              className="h-full min-w-0 bg-transparent font-semibold text-slate-900 focus:outline-none"
             >
               {RADIUS_OPTIONS.map((r) => (
                 <option key={r} value={r}>
@@ -397,7 +398,7 @@ export function ClinicLocator() {
               type="button"
               onClick={() => handleSiteType(option.value)}
               aria-pressed={siteType === option.value}
-              className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
+              className={`min-h-10 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
                 siteType === option.value ? "bg-primary-600 text-white" : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -522,7 +523,7 @@ export function ClinicLocator() {
                         <p className="text-sm font-semibold text-slate-900">
                           {clinic.name}
                           {clinic.featured && (
-                            <span className="ml-2 inline-block rounded-full bg-primary-600 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wide text-white">
+                            <span className="ml-2 inline-block rounded-full bg-primary-600 px-2 py-0.5 align-middle text-xs font-bold uppercase tracking-wide text-white">
                               Our clinic
                             </span>
                           )}
@@ -592,7 +593,7 @@ export function ClinicLocator() {
           </div>
         </div>
 
-        <div className="order-1 h-[460px] overflow-hidden rounded-2xl border border-slate-100 shadow-sm sm:h-[560px] lg:order-2 lg:h-full">
+        <div className="order-1 h-[320px] overflow-hidden rounded-2xl border border-slate-100 shadow-sm sm:h-[560px] lg:order-2 lg:h-full">
           <ClinicMap
             clinics={mappableClinics}
             fitPoints={fitPoints}

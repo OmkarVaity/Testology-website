@@ -51,10 +51,10 @@ const advantages = [
 
 export function EmployerSolutions() {
   return (
-    <section id="employer-solutions" className="relative bg-white py-20 lg:py-28">
+    <section id="employer-solutions" className="relative bg-white py-14 sm:py-20 lg:py-28">
       <div className="section-glow absolute inset-0" />
       <div className="container-wide relative z-10">
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -78,7 +78,7 @@ export function EmployerSolutions() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-6 text-lg leading-relaxed text-slate-600"
+              className="mb-6 text-base leading-relaxed text-slate-600 sm:text-lg"
             >
               One account for your team&apos;s physicals, drug and alcohol testing, fit tests, and
               vaccines. As a full-service Third-Party Administrator (TPA) and DOT Consortium, we can
@@ -140,7 +140,7 @@ export function EmployerSolutions() {
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
             {advantages.map((adv, i) => {
               const Icon = adv.icon;
               return (
@@ -150,23 +150,25 @@ export function EmployerSolutions() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`card-hover rounded-2xl bg-gradient-to-br p-6 ${
+                  className={`card-hover flex items-start gap-4 rounded-2xl bg-gradient-to-br p-4 sm:block sm:p-6 ${
                     i % 2 === 0
                       ? "border border-primary-100 from-primary-50 to-white"
                       : "border border-blue-100 from-blue-50 to-white"
                   } ${i === 1 ? "sm:mt-8" : ""} ${i === 3 ? "sm:mt-8" : ""}`}
                 >
                   <div
-                    className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${
+                    className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl sm:mb-4 sm:h-12 sm:w-12 ${
                       i % 2 === 0 ? "bg-primary-600" : "bg-blue-600"
                     }`}
                   >
-                    <Icon className="h-6 w-6 text-white" />
+                    <Icon className="h-5 w-5 text-white sm:h-6 sm:w-6" />
                   </div>
-                  <h3 className="font-display-bolt mb-2 text-base font-semibold text-slate-900">
-                    {adv.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-600">{adv.desc}</p>
+                  <div className="min-w-0">
+                    <h3 className="font-display-bolt mb-1 text-base font-semibold text-slate-900 sm:mb-2">
+                      {adv.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-600">{adv.desc}</p>
+                  </div>
                 </motion.div>
               );
             })}

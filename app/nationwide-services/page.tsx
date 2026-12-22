@@ -50,7 +50,7 @@ function ServiceCard({ service, clinicCount }: { service: EscreenService; clinic
 
       {service.panels && service.panels.length > popular.length && (
         <details className="mb-3 text-sm">
-          <summary className="cursor-pointer text-xs font-semibold text-primary-700 hover:underline">
+          <summary className="flex min-h-10 cursor-pointer items-center text-sm font-semibold text-primary-700 hover:underline">
             All {service.panels.length} panel options
           </summary>
           <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600">
@@ -71,7 +71,7 @@ function ServiceCard({ service, clinicCount }: { service: EscreenService; clinic
         {ORDERING_ENABLED && (
           <Link
             href={`/order?service=${service.id}`}
-            className="flex items-center gap-1.5 rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-700"
+            className="flex min-h-11 items-center gap-1.5 rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-700"
           >
             Order online
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -81,14 +81,14 @@ function ServiceCard({ service, clinicCount }: { service: EscreenService; clinic
           href={`/clinic-locator?service=${service.id}`}
           className={
             ORDERING_ENABLED
-              ? "rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              : "flex items-center gap-1.5 rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-700"
+              ? "flex min-h-11 items-center rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              : "flex min-h-11 items-center gap-1.5 rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-700"
           }
         >
           Find a clinic
         </Link>
         {service.learnMoreHref && (
-          <Link href={service.learnMoreHref} className="text-sm font-semibold text-slate-600 hover:text-primary-700 hover:underline">
+          <Link href={service.learnMoreHref} className="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-slate-600 hover:text-primary-700 hover:underline">
             Learn more
           </Link>
         )}

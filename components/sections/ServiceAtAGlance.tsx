@@ -7,8 +7,8 @@ export type GlanceFact = { label: string; value: string };
 // guess (e.g. durations or result times we haven't confirmed).
 export function ServiceAtAGlance({ whoNeedsIt, facts }: { whoNeedsIt: string[]; facts: GlanceFact[] }) {
   return (
-    <section className="container-wide pt-14" aria-label="At a glance">
-      <div className="grid gap-6 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-10">
+    <section className="container-wide pt-8 sm:pt-14" aria-label="At a glance">
+      <div className="grid gap-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-10">
         <div>
           <h2 className="font-display-bolt mb-4 text-lg font-semibold text-slate-900">Who needs it</h2>
           <ul className="space-y-2.5">

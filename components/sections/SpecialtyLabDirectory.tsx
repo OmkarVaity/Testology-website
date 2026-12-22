@@ -36,7 +36,8 @@ const labs: { name: string; specialty: string; logo?: string }[] = [
 ];
 
 // Written out in full (not built from pieces) so Tailwind generates both classes.
-const columns = SHOW_LOGOS ? "grid-cols-[7rem_1fr_1fr]" : "grid-cols-2";
+// Phones: logo + (name over specialty). From 640px: three columns.
+const columns = SHOW_LOGOS ? "grid-cols-[5.5rem_1fr] sm:grid-cols-[7rem_1fr_1fr]" : "grid-cols-1 sm:grid-cols-2";
 
 export function SpecialtyLabDirectory() {
   const [query, setQuery] = useState("");
@@ -66,7 +67,7 @@ export function SpecialtyLabDirectory() {
         >
           {SHOW_LOGOS && <span aria-hidden></span>}
           <span>Lab / Client Name</span>
-          <span>Specialty</span>
+          <span className="hidden sm:block">Specialty</span>
         </div>
 
         {filtered.length === 0 ? (
@@ -81,7 +82,7 @@ export function SpecialtyLabDirectory() {
             >
               {!SHOW_LOGOS ? null : lab.logo ? (
                 // Wider than the initials badge: wordmark logos (and their taglines) need the room to stay legible.
-                <div className="flex h-11 w-28 items-center">
+                <div className="flex h-11 w-full max-w-28 items-center">
                   <Image
                     src={`/images/lab-partners/${lab.logo}`}
                     alt={`${lab.name} logo`}
@@ -98,8 +99,10 @@ export function SpecialtyLabDirectory() {
                   {lab.name.slice(0, 2).toUpperCase()}
                 </div>
               )}
-              <span className="text-sm font-medium text-slate-900">{lab.name}</span>
-              <span className="text-sm text-slate-500">{lab.specialty}</span>
+              <div className="min-w-0 sm:contents">
+                <span className="block text-sm font-medium text-slate-900">{lab.name}</span>
+                <span className="block text-sm text-slate-500">{lab.specialty}</span>
+              </div>
             </div>
           ))
         )}

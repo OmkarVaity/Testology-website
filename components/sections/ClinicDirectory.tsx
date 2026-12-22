@@ -9,6 +9,10 @@ import { ORDERING_ENABLED, orderUrl } from "@/lib/order-links";
 
 export type Crumb = { label: string; href: string };
 
+// Clinic row actions (call / directions / order). A short CSS class (globals.css) rather than a long Tailwind
+// string, since state pages repeat it hundreds of times: tap-sized pill on phones, plain link from 640px up.
+const clinicActionClass = "clinic-action";
+
 /** Visible breadcrumb plus the matching BreadcrumbList structured data. */
 export function DirectoryBreadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   const schema = {
@@ -33,7 +37,7 @@ export function DirectoryBreadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
                 {crumb.label}
               </span>
             ) : (
-              <Link href={crumb.href} className="hover:text-primary-700 hover:underline">
+              <Link href={crumb.href} className="inline-flex min-h-10 items-center hover:text-primary-700 hover:underline">
                 {crumb.label}
               </Link>
             )}
@@ -78,7 +82,7 @@ export function DirectoryClinicList({ clinics }: { clinics: Clinic[] }) {
             <h3 className="text-sm font-semibold text-slate-900">
               {clinic.name}
               {clinic.featured && (
-                <span className="ml-2 inline-block rounded-full bg-primary-600 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wide text-white">
+                <span className="ml-2 inline-block rounded-full bg-primary-600 px-2 py-0.5 align-middle text-xs font-bold uppercase tracking-wide text-white">
                   Our clinic
                 </span>
               )}
@@ -96,15 +100,16 @@ export function DirectoryClinicList({ clinics }: { clinics: Clinic[] }) {
               ))}
             </p>
           </div>
-          <div className="flex shrink-0 gap-4 text-xs font-medium text-primary-700 sm:flex-col sm:items-end sm:gap-1">
-            <a href={`tel:${clinic.phone}`} className="hover:underline">
+          {/* Phones: tap-sized buttons in one equal-width row. Larger screens: compact links stacked on the right. */}
+          <div className="grid shrink-0 auto-cols-fr grid-flow-col gap-2 text-[13px] font-medium text-primary-700 sm:flex sm:flex-col sm:items-end sm:gap-1 sm:text-xs">
+            <a href={`tel:${clinic.phone}`} className={clinicActionClass}>
               {clinic.phone}
             </a>
-            <a href={directionsUrl(clinic)} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            <a href={directionsUrl(clinic)} target="_blank" rel="noopener noreferrer" className={clinicActionClass}>
               Directions
             </a>
             {ORDERING_ENABLED && (
-              <Link href={orderUrl({ clinicId: clinic.id })} className="font-semibold hover:underline">
+              <Link href={orderUrl({ clinicId: clinic.id })} className={`${clinicActionClass} font-semibold`}>
                 Order here
               </Link>
             )}

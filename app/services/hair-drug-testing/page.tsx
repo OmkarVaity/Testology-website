@@ -60,7 +60,7 @@ export default function HairDrugTestingPage() {
         color="from-violet-500 to-purple-600"
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           What makes hair testing different
         </h2>
@@ -78,7 +78,7 @@ export default function HairDrugTestingPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-4 text-xl font-semibold text-slate-900">
           Available panel
         </h2>
@@ -87,7 +87,7 @@ export default function HairDrugTestingPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>

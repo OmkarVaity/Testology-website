@@ -17,14 +17,15 @@ export type Announcement = {
 };
 
 export const announcement: Announcement | null = {
-  id: "closed-2026-11-26-to-28",
-  title: "Closed for Thanksgiving",
+  id: "holiday-2026-12-24-to-27",
+  title: "Holiday Hours",
   lines: [
-    "We are closed for Thanksgiving on Thursday, November 26, Friday, November 27, and Saturday, November 28.",
-    "We will reopen on Monday, November 30, 2026. Happy Thanksgiving!",
+    "We are open on Thursday, December 24 with half day hours, 9AM to 2PM.",
+    "We are closed Friday, December 25, Saturday, December 26, and Sunday, December 27.",
+    "We reopen on Monday, December 28, 2026. Happy Holidays!",
   ],
-  short: "Closed for Thanksgiving, Thursday, Nov 26 – Saturday, Nov 28. We reopen Monday, Nov 30.",
-  showUntil: "2026-11-30T00:00:00-05:00", // midnight as Monday, Nov 30 starts
+  short: "Open Thursday, Dec 24, 9AM to 2PM. Closed Dec 25 to 27. We reopen Monday, Dec 28.",
+  showUntil: "2026-12-28T00:00:00-05:00", // midnight as Monday, Dec 28 starts
 };
 
 /** True while the notice should be shown. */

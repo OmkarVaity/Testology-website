@@ -349,7 +349,7 @@ export function OrderFlow({
     const tel = `tel:+1${siteConfig.contact.tollFree.replace(/-/g, "")}`;
     return (
       // "Save as PDF / Print" prints just this card: the site header, footer, page intro and buttons are hidden in print.
-      <div ref={topRef} className="scroll-mt-24 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8 print:border-0 print:p-0 print:shadow-none">
+      <div ref={topRef} className="scroll-mt-24 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-8 print:border-0 print:p-0 print:shadow-none">
         <div className="mb-6 hidden items-start justify-between gap-6 border-b border-slate-200 pb-4 print:flex">
           <div>
             <p className="text-lg font-bold text-slate-900">{siteConfig.name}</p>
@@ -505,7 +505,7 @@ export function OrderFlow({
         ))}
       </ol>
 
-      <div ref={cardRef} className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7">
+      <div ref={cardRef} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-7">
         {/* Announced by screen readers when a step fails; focus then moves to the first problem field. */}
         <p role="alert" className="sr-only">
           {Object.keys(errors).length > 0 ? "Please fix the highlighted fields before continuing." : ""}

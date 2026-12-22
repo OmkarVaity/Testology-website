@@ -58,7 +58,7 @@ export default function GeneticTestingPage() {
         color="from-violet-500 to-purple-600"
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Panels we offer
         </h2>
@@ -76,7 +76,7 @@ export default function GeneticTestingPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>

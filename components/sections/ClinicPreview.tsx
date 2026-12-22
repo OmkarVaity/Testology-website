@@ -7,7 +7,7 @@ import { siteConfig } from "@/content/site-config";
 // see git history to bring the two-column photo layout back.
 export function ClinicPreview() {
   return (
-    <section className="relative bg-white py-20 lg:py-28">
+    <section className="relative bg-white py-14 sm:py-20 lg:py-28">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

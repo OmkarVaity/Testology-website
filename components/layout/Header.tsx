@@ -12,6 +12,13 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  // Which group is expanded in the phone menu (one at a time).
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+
+  function closeMobileMenu() {
+    setMobileOpen(false);
+    setMobileGroup(null);
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -30,7 +37,7 @@ export function Header() {
   // Esc closes the phone menu wherever focus is in the header, and puts focus back on the ☰ button.
   function handleHeaderKeyDown(e: React.KeyboardEvent<HTMLElement>) {
     if (e.key === "Escape" && mobileOpen) {
-      setMobileOpen(false);
+      closeMobileMenu();
       e.currentTarget.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')?.focus();
     }
   }
@@ -194,8 +201,8 @@ export function Header() {
           </div>
 
           <button
-            className="p-2 text-slate-700 xl:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-slate-700 xl:hidden"
+            onClick={() => (mobileOpen ? closeMobileMenu() : setMobileOpen(true))}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -214,42 +221,67 @@ export function Header() {
               id="mobile-menu"
               className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-slate-100 bg-white xl:hidden"
             >
-              <div className="container-wide flex flex-col gap-1 py-4">
-                {siteConfig.primaryNav.map((link) => (
-                  <div key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-primary-50 hover:text-primary-600"
-                    >
-                      {link.label}
-                    </Link>
-                    {link.children && (
-                      <div className="ml-3 flex flex-col border-l border-slate-100 pl-3">
-                        {link.children.map((child) => (
+              {/* Groups are collapsed so the whole menu fits on a phone screen: the group name opens its hub page,
+                  the chevron beside it shows the pages inside. */}
+              <div className="container-wide flex flex-col py-3">
+                {[
+                  ...siteConfig.primaryNav,
+                  { label: "More", href: "", children: siteConfig.moreNav },
+                ].map((link) => {
+                  const expanded = mobileGroup === link.label;
+                  const groupId = `mobile-group-${link.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+                  return (
+                    <div key={link.label} className="border-b border-slate-100 last:border-b-0">
+                      <div className="flex items-center">
+                        {link.href ? (
                           <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="rounded-lg px-4 py-2 text-sm text-slate-500 hover:text-primary-600"
+                            href={link.href}
+                            onClick={closeMobileMenu}
+                            className="flex min-h-12 flex-1 items-center rounded-lg px-3 text-base font-semibold text-slate-800 transition-colors hover:text-primary-600"
                           >
-                            {child.label}
+                            {link.label}
                           </Link>
-                        ))}
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setMobileGroup(expanded ? null : link.label)}
+                            aria-expanded={expanded}
+                            aria-controls={groupId}
+                            className="flex min-h-12 flex-1 items-center rounded-lg px-3 text-left text-base font-semibold text-slate-800"
+                          >
+                            {link.label}
+                          </button>
+                        )}
+                        {link.children && (
+                          <button
+                            type="button"
+                            onClick={() => setMobileGroup(expanded ? null : link.label)}
+                            aria-expanded={expanded}
+                            aria-controls={groupId}
+                            aria-label={`${expanded ? "Hide" : "Show"} ${link.label} pages`}
+                            className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-50"
+                          >
+                            <ChevronDown className={`h-5 w-5 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden />
+                          </button>
+                        )}
                       </div>
-                    )}
-                  </div>
-                ))}
-                {siteConfig.moreNav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-primary-50 hover:text-primary-600"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                      {link.children && expanded && (
+                        <div id={groupId} className="mb-2 ml-3 flex flex-col border-l-2 border-primary-100 pl-2">
+                          {link.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              onClick={closeMobileMenu}
+                              className="flex min-h-11 items-center rounded-lg px-3 text-sm text-slate-600 hover:bg-primary-50 hover:text-primary-700"
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
                 <div className="mt-2 flex flex-col gap-3 border-t border-slate-100 pt-3">
                   <a
                     href={`tel:+1${siteConfig.contact.tollFree.replace(/-/g, "")}`}
@@ -259,7 +291,7 @@ export function Header() {
                     {siteConfig.contact.tollFree}
                   </a>
                   <Button asChild className="h-12 w-full rounded-xl bg-primary-600 text-base hover:bg-primary-700">
-                    <Link href="/contact" onClick={() => setMobileOpen(false)}>
+                    <Link href="/contact" onClick={closeMobileMenu}>
                       Book Appointment
                     </Link>
                   </Button>

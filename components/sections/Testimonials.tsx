@@ -28,14 +28,14 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="relative bg-slate-50 py-20 lg:py-28">
+    <section id="testimonials" className="relative bg-slate-50 py-14 sm:py-20 lg:py-28">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-14 max-w-2xl text-center"
+          className="mx-auto mb-8 max-w-2xl text-center sm:mb-14"
         >
           <span className="mb-4 inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700">
             Reviews
@@ -43,12 +43,18 @@ export function Testimonials() {
           <h2 className="font-display-bolt text-balance mb-4 text-3xl font-bold text-slate-900 lg:text-5xl">
             What Our Clients Say
           </h2>
-          <p className="text-lg text-slate-600">
+          <p className="text-base text-slate-600 sm:text-lg">
             Real reviews from people who visited our Brighton clinic.
           </p>
         </motion.div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        {/* Phones/tablets: a swipeable row (each card ~85% wide so the next one peeks in). Desktop: 3 columns. */}
+        <div
+          className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
+          aria-label="Customer reviews"
+          role="region"
+          tabIndex={0}
+        >
           {testimonials.map((t, i) => (
             <motion.div
               key={i}
@@ -56,9 +62,9 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="card-hover relative rounded-2xl border border-slate-100 bg-white p-8 shadow-sm"
+              className="card-hover relative w-[85%] flex-shrink-0 snap-center rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:w-[60%] sm:p-8 lg:w-auto"
             >
-              <Quote className="absolute right-6 top-6 h-10 w-10 text-primary-200" />
+              <Quote className="absolute right-5 top-5 h-8 w-8 text-primary-200 sm:right-6 sm:top-6 sm:h-10 sm:w-10" />
               <div className="mb-4 flex gap-1" role="img" aria-label={`${t.rating} out of 5 stars`}>
                 {Array.from({ length: t.rating }).map((_, idx) => (
                   <Star key={idx} className="h-5 w-5 fill-amber-400 text-amber-400" aria-hidden />
@@ -79,6 +85,9 @@ export function Testimonials() {
             </motion.div>
           ))}
         </div>
+        <p className="mt-1 text-center text-xs text-slate-500 lg:hidden" aria-hidden>
+          Swipe for more reviews &rarr;
+        </p>
       </div>
     </section>
   );

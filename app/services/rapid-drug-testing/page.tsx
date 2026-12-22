@@ -65,7 +65,7 @@ export default function RapidDrugTestingPage() {
         color="from-cyan-500 to-blue-600"
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
@@ -93,7 +93,7 @@ export default function RapidDrugTestingPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>

@@ -10,7 +10,9 @@ type Line = string | { label?: string; value: string; href: string };
 
 const tel = (number: string) => `tel:+1${number.replace(/-/g, "")}`;
 
-export function Contact() {
+/** `asPage`: on /contact the heading is the page's h1; on the homepage it's a section h2. */
+export function Contact({ asPage = false }: { asPage?: boolean } = {}) {
+  const Heading = asPage ? "h1" : "h2";
   const contactInfo: { icon: typeof MapPin; title: string; lines: Line[] }[] = [
     {
       icon: MapPin,
@@ -43,29 +45,29 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative bg-gradient-to-b from-slate-50 to-white py-20 lg:py-28">
+    <section id="contact" className="relative bg-gradient-to-b from-slate-50 to-white py-14 sm:py-20 lg:py-28">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-14 max-w-2xl text-center"
+          className="mx-auto mb-8 max-w-2xl text-center sm:mb-14"
         >
           <span className="mb-4 inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700">
             Get In Touch
           </span>
-          <h2 className="font-display-bolt text-balance mb-4 text-3xl font-bold text-slate-900 lg:text-5xl">
+          <Heading className="font-display-bolt text-balance mb-4 text-3xl font-bold text-slate-900 lg:text-5xl">
             Contact & Location
-          </h2>
-          <p className="text-lg text-slate-600">
+          </Heading>
+          <p className="text-base text-slate-600 sm:text-lg">
             Fill out the form and we&apos;ll get back to you shortly. Walk-ins welcome for urine
             drug tests.
           </p>
         </motion.div>
 
         <div className="grid gap-8 lg:grid-cols-5">
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-2">
             {contactInfo.map((info, i) => {
               const Icon = info.icon;
               return (
@@ -75,34 +77,36 @@ export function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="card-hover rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+                  className="card-hover flex items-start gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:block sm:p-6"
                 >
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50">
-                    <Icon className="h-6 w-6 text-primary-600" />
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary-50 sm:mb-4 sm:h-12 sm:w-12">
+                    <Icon className="h-5 w-5 text-primary-600 sm:h-6 sm:w-6" />
                   </div>
-                  <h3 className="font-display-bolt mb-2 text-base font-semibold text-slate-900">
-                    {info.title}
-                  </h3>
-                  <div className="space-y-0.5">
-                    {info.lines.map((line) =>
-                      typeof line === "string" ? (
-                        <p key={line} className="text-sm text-slate-500">
-                          {line}
-                        </p>
-                      ) : (
-                        // Each number gets its own full-height row, so it's easy to tap on a phone.
-                        <a
-                          key={line.href}
-                          href={line.href}
-                          className="flex min-h-10 flex-wrap items-center gap-x-1 text-sm lg:min-h-0 text-slate-500 hover:text-primary-700"
-                        >
-                          {line.label && <span>{line.label}:</span>}
-                          <span className="font-semibold text-primary-700 underline decoration-primary-200 underline-offset-2">
-                            {line.value}
-                          </span>
-                        </a>
-                      ),
-                    )}
+                  <div className="min-w-0">
+                    <h3 className="font-display-bolt mb-1 text-base font-semibold text-slate-900 sm:mb-2">
+                      {info.title}
+                    </h3>
+                    <div className="space-y-0.5">
+                      {info.lines.map((line) =>
+                        typeof line === "string" ? (
+                          <p key={line} className="text-sm text-slate-500">
+                            {line}
+                          </p>
+                        ) : (
+                          // Each number gets its own full-height row, so it's easy to tap on a phone.
+                          <a
+                            key={line.href}
+                            href={line.href}
+                            className="flex min-h-10 flex-wrap items-center gap-x-1 text-sm lg:min-h-0 text-slate-500 hover:text-primary-700"
+                          >
+                            {line.label && <span>{line.label}:</span>}
+                            <span className="font-semibold text-primary-700 underline decoration-primary-200 underline-offset-2">
+                              {line.value}
+                            </span>
+                          </a>
+                        ),
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -114,7 +118,7 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl border border-slate-100 bg-white p-8 shadow-xl lg:col-span-3 lg:p-10"
+            className="rounded-3xl border border-slate-100 bg-white p-5 shadow-xl sm:p-8 lg:col-span-3 lg:p-10"
           >
             <ContactForm />
           </motion.div>

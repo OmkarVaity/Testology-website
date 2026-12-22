@@ -16,23 +16,24 @@ const stats = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/50 via-white to-white pb-16 pt-12 lg:pb-24 lg:pt-20">
+    <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/50 via-white to-white pb-10 pt-8 sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-20">
       <div className="grid-pattern absolute inset-0 opacity-40" />
       <div className="hero-glow absolute inset-0" />
       <div className="animate-blob absolute -left-20 top-20 h-72 w-72 rounded-full bg-primary-300/20 blur-3xl" />
       <div className="animate-blob animation-delay-200 absolute right-10 top-40 h-96 w-96 rounded-full bg-blue-300/15 blur-3xl" />
 
       <div className="container-wide relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
-          <div className="flex flex-col gap-6">
+        <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-8">
+          <div className="flex flex-col gap-5 sm:gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex w-fit items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2"
+              // Hidden on phones: the green trust bar at the very top already says the same thing.
+              className="hidden w-fit items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2 sm:flex"
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-primary-500" />
-              <span className="text-sm font-medium text-primary-700">
+              <span className="h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-primary-500" />
+              <span className="text-xs font-medium text-primary-700 sm:text-sm">
                 Quest Preferred Site &middot; eScreen Top Site &middot; LabCorp Collection Site
               </span>
             </motion.div>
@@ -54,7 +55,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="max-w-xl text-lg leading-relaxed text-slate-600"
+              className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
             >
               Occupational health for employers and their teams: pre-employment and DOT physicals,
               drug and alcohol testing programs, respirator fit testing, vision tests, vaccines, and
@@ -65,13 +66,13 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="flex flex-col gap-4 sm:flex-row"
+              className="flex flex-col gap-3 sm:flex-row sm:gap-4"
             >
               {/* asChild: the link itself is styled as the button (a <button> inside a link is invalid HTML). */}
               <Button
                 asChild
                 size="lg"
-                className="group h-14 rounded-xl bg-primary-600 px-8 text-base text-white shadow-xl shadow-primary-500/30 hover:bg-primary-700"
+                className="group h-12 rounded-xl bg-primary-600 px-8 text-base text-white shadow-xl shadow-primary-500/30 hover:bg-primary-700 sm:h-14"
               >
                 <Link href="/contact">
                   Book Appointment
@@ -82,7 +83,7 @@ export function Hero() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-14 rounded-xl border-2 border-slate-200 px-8 text-base hover:border-primary-300 hover:bg-primary-50"
+                className="h-12 rounded-xl border-2 border-slate-200 px-8 text-base hover:border-primary-300 hover:bg-primary-50 sm:h-14"
               >
                 <a
                   href={`tel:+1${siteConfig.contact.tollFree.replace(/-/g, "")}`}
@@ -128,7 +129,7 @@ export function Hero() {
                 <Clock className="h-4 w-4 text-primary-600" />
                 <span>Walk-ins until 5:30 PM (Sat 1:30 PM)</span>
               </div>
-              <div className="h-4 w-px bg-slate-300" />
+              <div className="hidden h-4 w-px bg-slate-300 sm:block" />
               <div className="flex items-center gap-2 text-sm text-slate-600">
                 <MapPin className="h-4 w-4 text-primary-600" aria-hidden />
                 <span>Brighton, MA + 7,600+ clinics nationwide</span>
@@ -148,7 +149,7 @@ export function Hero() {
                 alt="Drug and alcohol testing collection at Testology"
                 width={900}
                 height={500}
-                className="h-[400px] w-full object-cover lg:h-[500px]"
+                className="h-[220px] w-full object-cover sm:h-[400px] lg:h-[500px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary-900/40 via-transparent to-transparent" />
             </div>
@@ -157,7 +158,7 @@ export function Hero() {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="glass-card animate-float absolute -left-4 top-12 rounded-2xl p-4 shadow-xl lg:-left-8"
+              className="glass-card animate-float absolute -left-4 top-12 hidden rounded-2xl p-4 shadow-xl sm:block lg:-left-8"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-100">
@@ -174,7 +175,7 @@ export function Hero() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.9 }}
-              className="glass-card animate-float animation-delay-400 absolute -right-4 bottom-16 rounded-2xl p-4 shadow-xl lg:-right-6"
+              className="glass-card animate-float animation-delay-400 absolute -right-4 bottom-16 hidden rounded-2xl p-4 shadow-xl sm:block lg:-right-6"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100">
@@ -191,9 +192,9 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 1.1 }}
-              className="absolute right-6 top-6 rounded-full bg-white/90 px-4 py-2 shadow-lg backdrop-blur-md"
+              className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1.5 shadow-lg backdrop-blur-md sm:right-6 sm:top-6 sm:px-4 sm:py-2"
             >
-              <span className="text-sm font-semibold text-primary-700">HSA & FSA Accepted</span>
+              <span className="text-xs font-semibold text-primary-700 sm:text-sm">HSA & FSA Accepted</span>
             </motion.div>
           </motion.div>
         </div>
@@ -202,7 +203,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className="mt-16 grid grid-cols-2 gap-4 lg:mt-20 lg:grid-cols-4 lg:gap-6"
+          className="mt-8 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-4 lg:mt-20 lg:grid-cols-4 lg:gap-6"
         >
           {stats.map((stat, i) => {
             const Icon = stat.icon;
@@ -212,10 +213,10 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
-                className="glass-card card-hover rounded-2xl p-5 text-center lg:p-6"
+                className="glass-card card-hover rounded-2xl p-4 text-center sm:p-5 lg:p-6"
               >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50">
-                  <Icon className="h-6 w-6 text-primary-600" />
+                <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 sm:mb-3 sm:h-12 sm:w-12">
+                  <Icon className="h-5 w-5 text-primary-600 sm:h-6 sm:w-6" />
                 </div>
                 <p className="font-display-bolt text-2xl font-bold text-slate-900 lg:text-3xl">
                   {stat.value}

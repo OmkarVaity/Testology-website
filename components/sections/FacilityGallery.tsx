@@ -22,7 +22,7 @@ export function FacilityGallery() {
   const [selected, setSelected] = useState<number | null>(null);
 
   return (
-    <section className="relative bg-slate-50 py-20 lg:py-28">
+    <section className="relative bg-slate-50 py-14 sm:py-20 lg:py-28">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -37,7 +37,7 @@ export function FacilityGallery() {
           <h2 className="font-display-bolt text-balance mb-4 text-3xl font-bold text-slate-900 lg:text-5xl">
             Take a look inside
           </h2>
-          <p className="text-lg text-slate-600">
+          <p className="text-base text-slate-600 sm:text-lg">
             A real look at our Brighton clinic — clean, modern, and ready to serve you.
           </p>
         </motion.div>

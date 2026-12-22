@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function HipaaNoticePage() {
   return (
-    <section className="container-wide py-16">
+    <section className="container-wide py-10 sm:py-16">
       <div className="mx-auto max-w-3xl">
         <h1 className="font-display-bolt mb-2 text-3xl font-bold text-slate-900">
           Notice of Privacy Practices

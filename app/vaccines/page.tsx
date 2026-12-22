@@ -76,7 +76,7 @@ export default function VaccinesPage() {
         ]}
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Vaccines we administer
         </h2>
@@ -94,7 +94,7 @@ export default function VaccinesPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>

@@ -64,7 +64,7 @@ export default function MobileDrugTestingPage() {
         color="from-pink-500 to-rose-600"
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           When to call us out
         </h2>
@@ -82,7 +82,7 @@ export default function MobileDrugTestingPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>

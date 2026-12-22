@@ -29,7 +29,7 @@ export default function ClinicLocatorPage() {
         color="from-primary-500 to-primary-700"
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <ClinicLocator />
       </section>
 

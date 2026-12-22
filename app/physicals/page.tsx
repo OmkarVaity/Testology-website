@@ -97,7 +97,7 @@ export default function PhysicalsPage() {
         ]}
       />
 
-      <section className="container-wide py-14">
+      <section className="container-wide py-10 sm:py-14">
         <h2 className="font-display-bolt mb-6 text-xl font-semibold text-slate-900">
           Types of physicals we perform
         </h2>
@@ -115,7 +115,7 @@ export default function PhysicalsPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-4 text-xl font-semibold text-slate-900">
           What a DOT physical includes
         </h2>
@@ -131,7 +131,7 @@ export default function PhysicalsPage() {
         </div>
       </section>
 
-      <section className="container-wide pb-14">
+      <section className="container-wide pb-10 sm:pb-14">
         <h2 className="font-display-bolt mb-2 text-xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>

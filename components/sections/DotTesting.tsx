@@ -29,14 +29,14 @@ const dotTests = [
 
 export function DotTesting() {
   return (
-    <section id="dot-testing" className="relative overflow-hidden bg-slate-900 py-20 lg:py-28">
+    <section id="dot-testing" className="relative overflow-hidden bg-slate-900 py-14 sm:py-20 lg:py-28">
       <div className="absolute inset-0">
         <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary-500/10 blur-3xl" />
         <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
       </div>
 
       <div className="container-wide relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -60,7 +60,7 @@ export function DotTesting() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-8 text-lg leading-relaxed text-slate-400"
+              className="mb-8 text-base leading-relaxed text-slate-400 sm:text-lg"
             >
               We offer a range of comprehensive DOT testing services to ensure your company
               remains compliant with regulatory standards. Our team provides efficient and
@@ -80,7 +80,7 @@ export function DotTesting() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
-                    className="group cursor-default rounded-xl border border-slate-700/50 bg-slate-800/50 p-4 text-center backdrop-blur transition-colors hover:border-primary-500/50"
+                    className="group cursor-default rounded-xl border border-slate-700/50 bg-slate-800/50 p-3 text-center backdrop-blur sm:p-4 transition-colors hover:border-primary-500/50"
                   >
                     <p className="font-display-bolt text-lg font-bold text-white transition-colors group-hover:text-primary-400">
                       {auth.name}
@@ -124,7 +124,7 @@ export function DotTesting() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
-                className="group rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-800 to-slate-800/50 p-6 transition-all duration-300 hover:border-primary-500/40 hover:shadow-2xl hover:shadow-primary-500/10"
+                className="group rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-800 to-slate-800/50 p-5 transition-all sm:p-6 duration-300 hover:border-primary-500/40 hover:shadow-2xl hover:shadow-primary-500/10"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-500/20 transition-colors group-hover:bg-primary-500/30">

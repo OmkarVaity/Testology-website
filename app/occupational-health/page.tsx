@@ -222,33 +222,37 @@ export default function OccupationalHealthPage() {
       />
 
       {/* Services */}
-      <section className="container-wide py-14" aria-labelledby="oh-services">
+      <section className="container-wide py-10 sm:py-14" aria-labelledby="oh-services">
         <h2 id="oh-services" className="font-display-bolt mb-2 text-2xl font-semibold text-slate-900">
           Our occupational health services
         </h2>
         <p className="mb-8 max-w-2xl text-slate-600">
           Everything your employees need to start work and stay compliant.
         </p>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phones: compact rows (icon left, whole card is the link). Larger screens: full cards. */}
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <Reveal key={service.href + service.title} delay={(index % 3) * 80}>
                 <Link
                   href={service.href}
-                  className="card-hover group flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+                  className="card-hover group flex h-full items-start gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:flex-col sm:items-stretch sm:gap-0 sm:p-6"
                 >
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50">
-                    <Icon className="h-6 w-6 text-primary-600" aria-hidden />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 sm:mb-4 sm:h-12 sm:w-12">
+                    <Icon className="h-5 w-5 text-primary-600 sm:h-6 sm:w-6" aria-hidden />
                   </div>
-                  <h3 className="font-display-bolt mb-1.5 text-base font-semibold text-slate-900 group-hover:text-primary-700">
-                    {service.title}
-                  </h3>
-                  <p className="mb-4 text-sm leading-relaxed text-slate-500">{service.description}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary-700">
-                    Learn more
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <h3 className="font-display-bolt mb-1 flex items-center justify-between gap-2 text-base font-semibold text-slate-900 group-hover:text-primary-700 sm:mb-1.5">
+                      {service.title}
+                      <ArrowRight className="h-4 w-4 shrink-0 text-primary-600 sm:hidden" aria-hidden />
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-500 sm:mb-4">{service.description}</p>
+                    <span className="mt-auto hidden items-center gap-1 text-sm font-semibold text-primary-700 sm:inline-flex">
+                      Learn more
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </span>
+                  </div>
                 </Link>
               </Reveal>
             );
@@ -258,7 +262,7 @@ export default function OccupationalHealthPage() {
 
       {/* Industries */}
       <section id="industries" className="scroll-mt-24 border-y border-slate-100 bg-slate-50" aria-labelledby="oh-industries">
-        <div className="container-wide py-14">
+        <div className="container-wide py-10 sm:py-14">
           <h2 id="oh-industries" className="font-display-bolt mb-2 text-2xl font-semibold text-slate-900">
             Industries we serve
           </h2>
@@ -266,13 +270,13 @@ export default function OccupationalHealthPage() {
             Every industry has its own requirements. Here&apos;s what employers in each one typically set up with
             us. We&apos;ll tailor a program to your exact policy.
           </p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {industries.map((industry, index) => {
               const Icon = industry.icon;
               return (
                 <Reveal key={industry.title} delay={(index % 3) * 80}>
-                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                    <div className="mb-4 flex items-center gap-3">
+                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-6">
+                    <div className="mb-3 flex items-center gap-3 sm:mb-4">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-600">
                         <Icon className="h-5 w-5 text-white" aria-hidden />
                       </div>
@@ -304,7 +308,7 @@ export default function OccupationalHealthPage() {
       </section>
 
       {/* How it works for employers */}
-      <section className="container-wide py-14" aria-labelledby="oh-steps">
+      <section className="container-wide py-10 sm:py-14" aria-labelledby="oh-steps">
         <h2 id="oh-steps" className="font-display-bolt mb-8 text-2xl font-semibold text-slate-900">
           How it works for employers
         </h2>
@@ -322,7 +326,7 @@ export default function OccupationalHealthPage() {
       </section>
 
       {/* Why Testology */}
-      <section className="container-wide pb-14" aria-labelledby="oh-why">
+      <section className="container-wide pb-10 sm:pb-14" aria-labelledby="oh-why">
         <h2 id="oh-why" className="font-display-bolt mb-8 text-2xl font-semibold text-slate-900">
           Why employers choose Testology
         </h2>
@@ -343,7 +347,7 @@ export default function OccupationalHealthPage() {
       <EmployerCredentials className="mb-14" />
 
       {/* FAQ */}
-      <section className="container-wide pb-14" aria-labelledby="oh-faq">
+      <section className="container-wide pb-10 sm:pb-14" aria-labelledby="oh-faq">
         <h2 id="oh-faq" className="font-display-bolt mb-6 text-2xl font-semibold text-slate-900">
           Frequently asked questions
         </h2>
