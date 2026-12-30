@@ -17,15 +17,15 @@ export type Announcement = {
 };
 
 export const announcement: Announcement | null = {
-  id: "holiday-closure-2026-12-24-to-27",
-  title: "Holiday Closure",
+  id: "new-year-closure-2026-12-31-to-01-01",
+  title: "New Year Closure",
   lines: [
-    "We are closed Thursday, December 24 through Sunday, December 27.",
-    "We reopen on Monday, December 28, 2026.",
-    "Happy Holidays from all of us at Testology!",
+    "We are closed Thursday, December 31, 2026 and Friday, January 1, 2027.",
+    "We reopen on Saturday, January 2, 2027 with half day hours, 9AM to 2PM.",
+    "Happy New Year from all of us at Testology!",
   ],
-  short: "Closed Dec 24 to 27. We reopen Monday, Dec 28.",
-  showUntil: "2026-12-28T00:00:00-05:00", // hides itself when Monday, Dec 28 starts
+  short: "Closed Dec 31 and Jan 1. We reopen Saturday, Jan 2, 9AM to 2PM.",
+  showUntil: "2027-01-02T14:00:00-05:00", // hides itself when we close on Saturday, Jan 2 at 2PM
 };
 
 /** True while the notice should be shown. */
